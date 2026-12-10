@@ -35,6 +35,9 @@ export const Route = createFileRoute("/veo-video-metadata")({
 			description:
 				"Inspect and losslessly remove MP4 container metadata & C2PA tags from Google Veo videos in your browser, plus honest facts on SynthID video/audio watermarks.",
 			path: PATH,
+			type: "article",
+			publishedTime: "2026-11-23",
+			modifiedTime: "2026-12-10",
 		}),
 	component: VeoVideoMetadataPage,
 });
@@ -45,6 +48,7 @@ function VeoVideoMetadataPage() {
 			path={PATH}
 			heading="What's inside a Google Veo MP4, and what metadata cleaning can remove"
 			intro="Google Veo videos can carry both container-level MP4 metadata (timestamps, encoder tags, C2PA boxes) and media-level watermarks (SynthID in the video frames and audio, plus a visible corner mark on some plans). Drop your Veo MP4 below to inspect and remove the container metadata without re-encoding."
+			quickAnswer="Google Veo MP4 exports carry standard container metadata (udta, meta, encoder tags, timestamps, and C2PA uuid boxes where present) that SynthIDClear strips losslessly. Invisible Google SynthID watermarks live inside the video frames and audio waveform itself and remain intact after metadata cleaning."
 			signalsHeading="What a Google Veo MP4 can contain"
 			signals={[
 				{

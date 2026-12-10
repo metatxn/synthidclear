@@ -16,6 +16,7 @@ import { Route as AiMetadataCheckerRouteImport } from './routes/ai-metadata-chec
 import { Route as AiMetadataMatrixRouteImport } from './routes/ai-metadata-matrix'
 import { Route as AiOnlyMetadataRemoverRouteImport } from './routes/ai-only-metadata-remover'
 import { Route as AudioMetadataRemoverRouteImport } from './routes/audio-metadata-remover'
+import { Route as CanYouRemoveSynthidRouteImport } from './routes/can-you-remove-synthid'
 import { Route as ChatgptImageMetadataRouteImport } from './routes/chatgpt-image-metadata'
 import { Route as CompressVideoRouteImport } from './routes/compress-video'
 import { Route as GeminiImageMetadataRouteImport } from './routes/gemini-image-metadata'
@@ -75,6 +76,11 @@ const AiOnlyMetadataRemoverRoute = AiOnlyMetadataRemoverRouteImport.update({
 const AudioMetadataRemoverRoute = AudioMetadataRemoverRouteImport.update({
   id: '/audio-metadata-remover',
   path: '/audio-metadata-remover',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CanYouRemoveSynthidRoute = CanYouRemoveSynthidRouteImport.update({
+  id: '/can-you-remove-synthid',
+  path: '/can-you-remove-synthid',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChatgptImageMetadataRoute = ChatgptImageMetadataRouteImport.update({
@@ -211,6 +217,7 @@ export interface FileRoutesByFullPath {
   '/ai-metadata-matrix': typeof AiMetadataMatrixRoute
   '/ai-only-metadata-remover': typeof AiOnlyMetadataRemoverRoute
   '/audio-metadata-remover': typeof AudioMetadataRemoverRoute
+  '/can-you-remove-synthid': typeof CanYouRemoveSynthidRoute
   '/chatgpt-image-metadata': typeof ChatgptImageMetadataRoute
   '/compress-video': typeof CompressVideoRoute
   '/gemini-image-metadata': typeof GeminiImageMetadataRoute
@@ -245,6 +252,7 @@ export interface FileRoutesByTo {
   '/ai-metadata-matrix': typeof AiMetadataMatrixRoute
   '/ai-only-metadata-remover': typeof AiOnlyMetadataRemoverRoute
   '/audio-metadata-remover': typeof AudioMetadataRemoverRoute
+  '/can-you-remove-synthid': typeof CanYouRemoveSynthidRoute
   '/chatgpt-image-metadata': typeof ChatgptImageMetadataRoute
   '/compress-video': typeof CompressVideoRoute
   '/gemini-image-metadata': typeof GeminiImageMetadataRoute
@@ -280,6 +288,7 @@ export interface FileRoutesById {
   '/ai-metadata-matrix': typeof AiMetadataMatrixRoute
   '/ai-only-metadata-remover': typeof AiOnlyMetadataRemoverRoute
   '/audio-metadata-remover': typeof AudioMetadataRemoverRoute
+  '/can-you-remove-synthid': typeof CanYouRemoveSynthidRoute
   '/chatgpt-image-metadata': typeof ChatgptImageMetadataRoute
   '/compress-video': typeof CompressVideoRoute
   '/gemini-image-metadata': typeof GeminiImageMetadataRoute
@@ -316,6 +325,7 @@ export interface FileRouteTypes {
     | '/ai-metadata-matrix'
     | '/ai-only-metadata-remover'
     | '/audio-metadata-remover'
+    | '/can-you-remove-synthid'
     | '/chatgpt-image-metadata'
     | '/compress-video'
     | '/gemini-image-metadata'
@@ -350,6 +360,7 @@ export interface FileRouteTypes {
     | '/ai-metadata-matrix'
     | '/ai-only-metadata-remover'
     | '/audio-metadata-remover'
+    | '/can-you-remove-synthid'
     | '/chatgpt-image-metadata'
     | '/compress-video'
     | '/gemini-image-metadata'
@@ -384,6 +395,7 @@ export interface FileRouteTypes {
     | '/ai-metadata-matrix'
     | '/ai-only-metadata-remover'
     | '/audio-metadata-remover'
+    | '/can-you-remove-synthid'
     | '/chatgpt-image-metadata'
     | '/compress-video'
     | '/gemini-image-metadata'
@@ -419,6 +431,7 @@ export interface RootRouteChildren {
   AiMetadataMatrixRoute: typeof AiMetadataMatrixRoute
   AiOnlyMetadataRemoverRoute: typeof AiOnlyMetadataRemoverRoute
   AudioMetadataRemoverRoute: typeof AudioMetadataRemoverRoute
+  CanYouRemoveSynthidRoute: typeof CanYouRemoveSynthidRoute
   ChatgptImageMetadataRoute: typeof ChatgptImageMetadataRoute
   CompressVideoRoute: typeof CompressVideoRoute
   GeminiImageMetadataRoute: typeof GeminiImageMetadataRoute
@@ -495,6 +508,13 @@ declare module '@tanstack/react-router' {
       path: '/audio-metadata-remover'
       fullPath: '/audio-metadata-remover'
       preLoaderRoute: typeof AudioMetadataRemoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/can-you-remove-synthid': {
+      id: '/can-you-remove-synthid'
+      path: '/can-you-remove-synthid'
+      fullPath: '/can-you-remove-synthid'
+      preLoaderRoute: typeof CanYouRemoveSynthidRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chatgpt-image-metadata': {
@@ -683,6 +703,7 @@ const rootRouteChildren: RootRouteChildren = {
   AiMetadataMatrixRoute: AiMetadataMatrixRoute,
   AiOnlyMetadataRemoverRoute: AiOnlyMetadataRemoverRoute,
   AudioMetadataRemoverRoute: AudioMetadataRemoverRoute,
+  CanYouRemoveSynthidRoute: CanYouRemoveSynthidRoute,
   ChatgptImageMetadataRoute: ChatgptImageMetadataRoute,
   CompressVideoRoute: CompressVideoRoute,
   GeminiImageMetadataRoute: GeminiImageMetadataRoute,

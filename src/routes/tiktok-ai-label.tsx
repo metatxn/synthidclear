@@ -35,6 +35,9 @@ export const Route = createFileRoute("/tiktok-ai-label")({
 			description:
 				"Find out why TikTok tagged your video or photo as AI-generated. Check it for C2PA Content Credentials and remove them from MP4, MOV, and images in your browser.",
 			path: PATH,
+			type: "article",
+			publishedTime: "2026-11-21",
+			modifiedTime: "2026-12-10",
 		}),
 	component: TiktokAiLabelPage,
 });
@@ -45,6 +48,7 @@ function TiktokAiLabelPage() {
 			path={PATH}
 			heading="Why TikTok labeled your upload AI-generated, and what's in the file"
 			intro="TikTok reads C2PA Content Credentials on uploads and labels matching posts as AI-generated. A video can pick up those credentials from any app that made or edited it. Drop the file below to see what it carries and remove the metadata before you post."
+			quickAnswer="TikTok automatically attaches an AI-generated badge when it detects signed C2PA Content Credentials (such as MP4/MOV uuid boxes or image caBX/APP11 segments) or IPTC DigitalSourceType tags on upload. Removing those metadata blocks losslessly clears the header trigger without re-encoding video frames."
 			signalsHeading="What TikTok looks at"
 			signals={[
 				{

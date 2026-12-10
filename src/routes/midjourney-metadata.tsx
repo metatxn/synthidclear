@@ -36,6 +36,9 @@ export const Route = createFileRoute("/midjourney-metadata")({
 			description:
 				"Inspect and remove hidden prompts, Job IDs, Author fields & IPTC DigitalSourceType tags from Midjourney PNG, JPEG & WebP images locally with no uploads.",
 			path: PATH,
+			type: "article",
+			publishedTime: "2026-11-23",
+			modifiedTime: "2026-12-10",
 		}),
 	component: MidjourneyMetadataPage,
 });
@@ -46,6 +49,7 @@ function MidjourneyMetadataPage() {
 			path={PATH}
 			heading="What metadata Midjourney embeds, and how to strip your prompt cleanly"
 			intro="Midjourney images downloaded as PNG or WebP frequently carry your full generation prompt, job ID, and IPTC AI source tags inside hidden metadata blocks. Drop a file below to see exactly what's saved inside and remove it losslessly without touching image quality."
+			quickAnswer="Midjourney PNG and WebP downloads commonly save your full prompt in Description text chunks (tEXt/iTXt), along with Author, Job ID, and IPTC DigitalSourceType (trainedAlgorithmicMedia). SynthIDClear removes those metadata chunks losslessly locally while keeping 100% original pixels."
 			signalsHeading="What Midjourney stores in image files"
 			signals={[
 				{

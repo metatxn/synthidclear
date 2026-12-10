@@ -2,7 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { JsonLd } from "#/components/JsonLd";
 import { PLATFORM_GUIDES } from "#/lib/platformGuides";
-import { buildBreadcrumbSchema, buildRouteHead } from "#/lib/seo";
+import {
+	buildBreadcrumbSchema,
+	buildCollectionPageSchema,
+	buildRouteHead,
+} from "#/lib/seo";
 import { TOOL_CATALOG, type ToolCatalogEntry } from "#/lib/toolsCatalog";
 
 const PATH = "/tools";
@@ -62,6 +66,19 @@ function ToolsHubPage() {
 					{ name: "Home", path: "/" },
 					{ name: "All Free Tools", path: PATH },
 				])}
+			/>
+			<JsonLd
+				data={buildCollectionPageSchema({
+					name: "Free Metadata & Visible Icon Tools",
+					description:
+						"Browser-based tools for C2PA, AI metadata, EXIF, GPS, HEIC, PDF, audio, and MP4/MOV/MKV/WebM video files with zero server uploads.",
+					path: PATH,
+					items: TOOL_CATALOG.map((tool) => ({
+						name: tool.title,
+						path: tool.to,
+						description: tool.subtitle,
+					})),
+				})}
 			/>
 
 			<section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

@@ -45,6 +45,9 @@ export const Route = createFileRoute("/advanced-media-guide")({
 			title: `${TITLE} — Keyframing, 4K Streaming & Forensics | SynthIDClear`,
 			description: DESCRIPTION,
 			path: PATH,
+			type: "article",
+			publishedTime: "2026-11-23",
+			modifiedTime: "2026-12-10",
 		}),
 	component: AdvancedMediaGuidePage,
 });

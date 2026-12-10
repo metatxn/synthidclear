@@ -6,15 +6,37 @@ import { JsonLd } from "#/components/JsonLd";
 import {
 	buildBreadcrumbSchema,
 	buildFaqSchema,
+	buildHowToSchema,
 	buildRouteHead,
 	buildSoftwareAppSchema,
 } from "#/lib/seo";
 
+const C2PA_STEPS = [
+	"Drop your PNG, JPEG, WebP, HEIC, AVIF, MP4, or MOV files into the cleaner. Inspection runs locally inside your browser with zero uploads.",
+	"Review the detected C2PA Content Credentials (caBX, APP11 JUMBF, or MP4 uuid boxes) and IPTC DigitalSourceType tags.",
+	"Click Clean Image or Clean Video (or switch to AI-Only mode in Options to keep camera EXIF and copyright intact).",
+	"Check the After Clean (0) verification tab and download your lossless file with original pixels and color profile preserved.",
+] as const;
+
+const C2PA_FEATURES = [
+	"Losslessly removes C2PA Content Credentials (caBX, APP11 JUMBF, WebP C2PA, and MP4/MOV/HEIC uuid boxes)",
+	"Strips IPTC DigitalSourceType tags (trainedAlgorithmicMedia and compositeWithTrainedAlgorithmicMedia)",
+	"100% browser-based Web Worker processing with zero uploads and zero pixel re-encoding",
+	"Preserves Display P3 and sRGB ICC color profiles and verifies 0 remaining C2PA chunks",
+] as const;
+
 const C2PA_FAQS: readonly FaqItem[] = [
 	{
-		question: "Where are C2PA Content Credentials stored inside an image?",
+		question:
+			"Where are C2PA Content Credentials stored inside an image or video?",
 		answer:
-			"C2PA manifests are embedded inside the image container alongside XMP AI creator tags (such as DigitalSourceType). SynthIDClear automatically finds and strips all of them.",
+			"C2PA manifests are embedded inside container headers: caBX chunks in PNG, APP11 JUMBF segments in JPEG, C2PA/XMP chunks in WebP, and uuid boxes inside HEIC, AVIF, MP4, and MOV files alongside IPTC DigitalSourceType tags. SynthIDClear finds and strips all of them locally.",
+	},
+	{
+		question:
+			"Can I remove C2PA metadata from MP4 and MOV videos without re-encoding?",
+		answer:
+			"Yes. SynthIDClear slices C2PA uuid boxes and AI container atoms out of MP4 and MOV videos while copying video and audio streams untouched, keeping 100% original video quality.",
 	},
 	{
 		question: "Does removing AI tags re-compress my image?",
@@ -57,20 +79,49 @@ function RemoveC2paPage() {
 				data={buildSoftwareAppSchema({
 					name: "SynthIDClear — C2PA & AI Tag Remover",
 					description:
-						"Client-side tool to inspect and losslessly strip C2PA Content Credentials and AI creator metadata.",
+						"Client-side tool to inspect and losslessly strip C2PA Content Credentials and AI creator metadata from photos and videos.",
 					path: "/remove-c2pa-metadata",
+					featureList: C2PA_FEATURES,
+				})}
+			/>
+			<JsonLd
+				data={buildHowToSchema({
+					name: "How to remove C2PA metadata from photos and videos",
+					description:
+						"Strip C2PA Content Credentials and IPTC AI tags losslessly in your browser without uploading files.",
+					path: "/remove-c2pa-metadata",
+					steps: C2PA_STEPS,
 				})}
 			/>
 			<JsonLd data={buildFaqSchema(C2PA_FAQS)} />
 
 			<section className="mx-auto mb-8 flex max-w-3xl flex-col gap-3 text-center">
 				<h1 className="m-0 text-3xl leading-[1.1] font-semibold tracking-[-0.03em] text-balance text-(--text-primary) sm:text-4xl">
-					Remove C2PA &amp; AI Content Credentials
+					Remove C2PA Metadata &amp; AI Content Credentials
 				</h1>
 				<p className="mx-auto my-0 max-w-2xl text-base leading-relaxed text-pretty text-(--text-secondary)">
-					Strip hidden C2PA credentials and AI creator labels from PNG, JPEG,
-					WebP, HEIC, and AVIF files right in your browser — zero uploads and
-					zero quality loss.
+					Strip hidden C2PA credentials and IPTC AI creator labels from PNG,
+					JPEG, WebP, HEIC, AVIF, MP4, and MOV files right in your browser with
+					zero uploads and zero quality loss.
+				</p>
+			</section>
+
+			<section
+				aria-label="Short answer"
+				className="mx-auto mb-8 max-w-3xl rounded-2xl border border-(--border-color) bg-(--bg-surface) px-5 py-4"
+			>
+				<p className="m-0 text-xs font-semibold tracking-wide text-(--brand-color) uppercase">
+					How C2PA removal works
+				</p>
+				<p className="mt-1.5 mb-0 text-sm leading-relaxed text-(--text-primary)">
+					C2PA Content Credentials live in container headers (PNG{" "}
+					<code className="font-mono text-xs">caBX</code>, JPEG{" "}
+					<code className="font-mono text-xs">APP11</code>, WebP{" "}
+					<code className="font-mono text-xs">C2PA</code>, and MP4/MOV/HEIC{" "}
+					<code className="font-mono text-xs">uuid</code> boxes), separate from
+					image pixels and video streams. SynthIDClear removes those boxes
+					losslessly inside your browser and re-scans the output to confirm 0
+					tags remain.
 				</p>
 			</section>
 
@@ -118,6 +169,13 @@ function RemoveC2paPage() {
 				</div>
 				<div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
 					<Link
+						to="/video-metadata-remover"
+						className="inline-flex items-center gap-1 font-semibold text-(--brand-color) no-underline hover:underline"
+					>
+						Dedicated Video C2PA &amp; Metadata Remover
+						<ArrowRight className="h-4 w-4" aria-hidden="true" />
+					</Link>
+					<Link
 						to="/ai-only-metadata-remover"
 						className="inline-flex items-center gap-1 font-semibold text-(--brand-color) no-underline hover:underline"
 					>
@@ -131,7 +189,28 @@ function RemoveC2paPage() {
 						Inspect C2PA details first
 						<ArrowRight className="h-4 w-4" aria-hidden="true" />
 					</Link>
+					<Link
+						to="/ai-metadata-matrix"
+						className="inline-flex items-center gap-1 font-semibold text-(--brand-color) no-underline hover:underline"
+					>
+						Compare 12 AI generators (2026 Matrix)
+						<ArrowRight className="h-4 w-4" aria-hidden="true" />
+					</Link>
 				</div>
+			</section>
+
+			<section aria-labelledby="c2pa-steps-heading" className="mt-12 space-y-4">
+				<h2
+					id="c2pa-steps-heading"
+					className="m-0 text-2xl font-semibold tracking-tight text-(--text-primary)"
+				>
+					How to strip C2PA metadata without losing quality
+				</h2>
+				<ol className="m-0 flex max-w-3xl list-decimal flex-col gap-2 pl-5 text-sm leading-relaxed text-(--text-secondary) marker:font-semibold marker:text-(--text-primary)">
+					{C2PA_STEPS.map((step) => (
+						<li key={step}>{step}</li>
+					))}
+				</ol>
 			</section>
 
 			<FaqAccordion heading="Common questions" items={C2PA_FAQS} />

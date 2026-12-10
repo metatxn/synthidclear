@@ -6,8 +6,10 @@ import { JsonLd } from "#/components/JsonLd";
 import type { CleanOptions } from "#/lib/metadata";
 import { PLATFORM_GUIDES, type PlatformGuidePath } from "#/lib/platformGuides";
 import {
+	buildArticleSchema,
 	buildBreadcrumbSchema,
 	buildFaqSchema,
+	buildHowToSchema,
 	buildSoftwareAppSchema,
 } from "#/lib/seo";
 import type { ToolPath } from "#/lib/toolsCatalog";
@@ -26,6 +28,7 @@ export interface PlatformGuideProps {
 	path: PlatformGuidePath;
 	heading: string;
 	intro: string;
+	quickAnswer?: string;
 	signalsHeading: string;
 	signals: readonly GuideSignal[];
 	steps: readonly string[];
@@ -40,6 +43,9 @@ export interface PlatformGuideProps {
 	faqs: readonly FaqItem[];
 	schemaName: string;
 	schemaDescription: string;
+	datePublished?: string;
+	dateModified?: string;
+	featureList?: readonly string[];
 }
 
 function renderNoBreakHyphens(text: string) {
@@ -61,6 +67,7 @@ export function PlatformGuide({
 	path,
 	heading,
 	intro,
+	quickAnswer,
 	signalsHeading,
 	signals,
 	steps,
@@ -75,6 +82,9 @@ export function PlatformGuide({
 	faqs,
 	schemaName,
 	schemaDescription,
+	datePublished = "2026-11-21",
+	dateModified = "2026-12-10",
+	featureList,
 }: PlatformGuideProps) {
 	const currentGuide = PLATFORM_GUIDES.find((guide) => guide.to === path);
 	const related = PLATFORM_GUIDES.filter((guide) => guide.to !== path).slice(
@@ -92,10 +102,28 @@ export function PlatformGuide({
 				])}
 			/>
 			<JsonLd
+				data={buildArticleSchema({
+					headline: heading,
+					description: schemaDescription,
+					path,
+					datePublished,
+					dateModified,
+				})}
+			/>
+			<JsonLd
+				data={buildHowToSchema({
+					name: `How to check and clean ${currentGuide?.title ?? heading}`,
+					description: schemaDescription,
+					path,
+					steps,
+				})}
+			/>
+			<JsonLd
 				data={buildSoftwareAppSchema({
 					name: schemaName,
 					description: schemaDescription,
 					path,
+					featureList,
 				})}
 			/>
 			<JsonLd data={buildFaqSchema(faqs)} />
@@ -108,6 +136,20 @@ export function PlatformGuide({
 					{intro}
 				</p>
 			</section>
+
+			{quickAnswer && (
+				<section
+					aria-label="Short answer"
+					className="mx-auto max-w-3xl rounded-2xl border border-(--border-color) bg-(--bg-surface) px-5 py-4 text-left"
+				>
+					<p className="m-0 text-xs font-semibold tracking-wide text-(--brand-color) uppercase">
+						Short answer
+					</p>
+					<p className="mt-1.5 mb-0 text-sm leading-relaxed text-(--text-primary)">
+						{quickAnswer}
+					</p>
+				</section>
+			)}
 
 			<CleanerWorkspace
 				hideScopeBanner
@@ -176,6 +218,13 @@ export function PlatformGuide({
 					))}
 				</ul>
 				<div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
+					<Link
+						to="/ai-metadata-matrix"
+						className="inline-flex items-center gap-1 text-sm font-semibold text-(--brand-color) no-underline hover:underline"
+					>
+						Compare 12 AI generators (2026 Matrix)
+						<ArrowRight className="h-4 w-4" aria-hidden="true" />
+					</Link>
 					<Link
 						to="/how-it-works"
 						className="inline-flex items-center gap-1 text-sm font-semibold text-(--brand-color) no-underline hover:underline"

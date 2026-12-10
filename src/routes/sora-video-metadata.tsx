@@ -35,6 +35,9 @@ export const Route = createFileRoute("/sora-video-metadata")({
 			description:
 				"Sora videos carry C2PA Content Credentials and a visible watermark. See what metadata your Sora MP4 holds and remove it in your browser without re-encoding.",
 			path: PATH,
+			type: "article",
+			publishedTime: "2026-11-21",
+			modifiedTime: "2026-12-10",
 		}),
 	component: SoraVideoMetadataPage,
 });
@@ -45,6 +48,7 @@ function SoraVideoMetadataPage() {
 			path={PATH}
 			heading="What a Sora video carries, and which parts you can remove"
 			intro="Videos from OpenAI's Sora come with C2PA Content Credentials in the MP4 and a moving watermark in the frames. The cleaner below reads and removes the metadata. It doesn't touch the frames, so the visible watermark stays."
+			quickAnswer="OpenAI Sora MP4 files embed a signed C2PA Content Credentials uuid box and AI container tags, plus a moving visible logo rendered into the frames. Metadata cleaning removes the C2PA and MP4 container tags losslessly with zero re-encoding; the visible moving logo requires frame-level editing or cropping."
 			signalsHeading="What's in a Sora MP4"
 			signals={[
 				{

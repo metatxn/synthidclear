@@ -74,13 +74,14 @@ export function LandingHero({ cleaner }: LandingHeroProps) {
 							: "text-4xl leading-[1.08] sm:text-5xl"
 					}`}
 				>
-					Remove hidden AI tags from photos &amp; videos.
+					Remove AI metadata, C2PA &amp; EXIF from photos &amp; videos.
 				</h1>
 
 				{!hasFiles && (
 					<p className="mx-auto mt-4 mb-0 max-w-2xl text-base leading-relaxed text-(--text-secondary) sm:text-lg">
-						Clean AI labels, saved prompts, and GPS location from PNG, JPEG,
-						WebP, HEIC, AVIF, MP4, and MOV — free unlimited batch, original
+						Free browser-based AI metadata cleaner and EXIF remover. Strip C2PA
+						Content Credentials, saved prompts, and GPS from PNG, JPEG, WebP,
+						HEIC, AVIF, MP4, MOV, audio &amp; PDF with zero uploads and original
 						quality kept.
 					</p>
 				)}
