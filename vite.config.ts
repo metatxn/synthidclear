@@ -23,6 +23,11 @@ import { defineConfig } from "vite";
 
 const config = defineConfig({
 	resolve: { tsconfigPaths: true },
+	server: {
+		fs: {
+			strict: "extended",
+		},
+	},
 	plugins: [
 		devtools(),
 		tailwindcss(),
