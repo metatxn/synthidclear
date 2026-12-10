@@ -36,10 +36,9 @@ const FAQS: readonly FaqItem[] = [
 export const Route = createFileRoute("/ai-audio-metadata")({
 	head: () =>
 		buildRouteHead({
-			title:
-				"AI Audio Metadata (Suno, Udio, ElevenLabs & Lyria): Check & Remove | SynthIDClear",
+			title: "AI Audio Metadata (Suno, Udio & Lyria) | SynthIDClear",
 			description:
-				"Inspect and losslessly remove ID3 tags, TXXX frames, Vorbis comments, RIFF INFO, lyrics, and cover art from AI-generated MP3, WAV, FLAC, OGG, and M4A audio in your browser.",
+				"Inspect and losslessly remove ID3, TXXX, Vorbis, RIFF INFO, lyrics & cover art from AI MP3, WAV, FLAC, OGG & M4A audio locally.",
 			path: PATH,
 			type: "article",
 			publishedTime: "2026-11-23",

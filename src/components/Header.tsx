@@ -22,10 +22,10 @@ export function Header() {
 				Skip to main content
 			</a>
 
-			<div className="flex w-full items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8 md:grid md:grid-cols-[1fr_auto_1fr]">
+			<div className="flex w-full items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4 lg:px-8">
 				<Link
 					to="/"
-					className="flex items-center justify-self-start gap-2.5 text-base font-semibold tracking-tight text-(--text-primary) no-underline"
+					className="flex shrink-0 items-center justify-self-start gap-2.5 text-base font-semibold tracking-tight text-(--text-primary) no-underline"
 				>
 					<BrandMark className="h-7 w-7 shrink-0" />
 					<span>SynthIDClear</span>
@@ -33,9 +33,9 @@ export function Header() {
 
 				<nav
 					aria-label="Primary"
-					className="hidden items-center justify-self-center gap-1 md:flex"
+					className="hidden items-center justify-self-center gap-0.5 md:flex lg:gap-1"
 				>
-					<ul className="m-0 flex list-none items-center gap-1 p-0">
+					<ul className="m-0 flex list-none items-center gap-0.5 p-0 lg:gap-1">
 						{NAV_LINKS.map((item) => (
 							<li key={item.to}>
 								<Link
@@ -48,7 +48,7 @@ export function Header() {
 										className:
 											"text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--bg-surface)/60",
 									}}
-									className="touch-target inline-flex items-center rounded-lg px-3 py-1.5 text-sm no-underline"
+									className="touch-target inline-flex items-center whitespace-nowrap rounded-lg px-2 py-1.5 text-sm no-underline lg:px-3"
 								>
 									{item.label}
 								</Link>

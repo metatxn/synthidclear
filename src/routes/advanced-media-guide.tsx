@@ -13,7 +13,7 @@ import {
 const PATH = "/advanced-media-guide";
 const TITLE = "Advanced Video & Audio Operations Guide";
 const DESCRIPTION =
-	"Step-by-step guide to moving-watermark keyframing, lossless trim/mute vs. re-encoding, direct-to-disk 4K streaming, Streams forensics, and batch FFmpeg workflows.";
+	"Guide to moving-watermark keyframing, lossless trim & mute, 4K direct-to-disk streaming, Streams forensics, and batch FFmpeg recipes.";
 
 const FAQS: readonly FaqItem[] = [
 	{
@@ -42,7 +42,7 @@ const FAQS: readonly FaqItem[] = [
 export const Route = createFileRoute("/advanced-media-guide")({
 	head: () =>
 		buildRouteHead({
-			title: `${TITLE} — Keyframing, 4K Streaming & Forensics | SynthIDClear`,
+			title: "Advanced Video & Audio Media Guide | SynthIDClear",
 			description: DESCRIPTION,
 			path: PATH,
 			type: "article",

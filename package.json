@@ -13,7 +13,8 @@
 		"format": "biome format",
 		"lint": "biome lint",
 		"check": "biome check",
-		"deploy": "pnpm run build && wrangler deploy && pnpm run indexnow",
+		"verify-seo": "node scripts/verify-seo.mjs",
+		"deploy": "pnpm run build && pnpm run verify-seo && wrangler deploy && pnpm run indexnow",
 		"indexnow": "node scripts/notify-indexnow.mjs",
 		"cf-typegen": "wrangler types"
 	},
