@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Download, Music, VolumeX } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Download, Music, VolumeX } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { FaqAccordion, type FaqItem } from "#/components/FaqAccordion";
 import { JsonLd } from "#/components/JsonLd";
@@ -9,6 +9,7 @@ import { toSafeBlobUrl } from "#/lib/safeUrl";
 import {
 	buildBreadcrumbSchema,
 	buildFaqSchema,
+	buildHowToSchema,
 	buildRouteHead,
 	buildSoftwareAppSchema,
 } from "#/lib/seo";
@@ -22,7 +23,21 @@ import {
 const PATH = "/mute-extract-audio";
 const TITLE = "Mute Video & Extract Clean Audio";
 const DESCRIPTION =
-	"Instantly remove background audio from videos with zero video re-encoding, or extract a clean, metadata-free audio track (M4A, OGG, MP3, FLAC, or WAV) locally in your browser.";
+	"Remove audio from MP4, MOV, MKV & WebM videos with 0% video re-encoding, or extract clean M4A, OGG, MP3, FLAC, or WAV audio locally.";
+
+const MUTE_STEPS = [
+	"Drop an MP4, MOV, MKV, or WebM video into the local workspace above.",
+	"Choose Remove Audio (Mute Video) or Extract Clean Audio Track (native lossless copy or uncompressed WAV).",
+	"Keep Strip hidden metadata & creation date enabled so GPS, C2PA, and encoder tags are removed automatically.",
+	"Download your muted video or clean audio track directly from your browser with zero uploads.",
+] as const;
+
+const MUTE_FEATURES = [
+	"Losslessly removes audio tracks from MP4, MOV, MKV, and WebM videos with 0% video re-encoding",
+	"Extracts clean audio tracks in native format (M4A, OGG, MP3, FLAC) or universal WAV",
+	"Strips hidden container metadata and creation dates automatically on export",
+	"100% browser-based processing with zero file uploads",
+] as const;
 
 const FAQS: readonly FaqItem[] = [
 	{
@@ -45,7 +60,7 @@ const FAQS: readonly FaqItem[] = [
 export const Route = createFileRoute("/mute-extract-audio")({
 	head: () =>
 		buildRouteHead({
-			title: `${TITLE} (Lossless, No Upload) | SynthIDClear`,
+			title: "Mute Video & Extract Clean Audio | SynthIDClear",
 			description: DESCRIPTION,
 			path: PATH,
 		}),
@@ -135,6 +150,15 @@ function MuteExtractAudioPage() {
 					name: `SynthIDClear — ${TITLE}`,
 					description: DESCRIPTION,
 					path: PATH,
+					featureList: MUTE_FEATURES,
+				})}
+			/>
+			<JsonLd
+				data={buildHowToSchema({
+					name: "How to mute a video or extract clean audio locally",
+					description: DESCRIPTION,
+					path: PATH,
+					steps: MUTE_STEPS,
 				})}
 			/>
 			<JsonLd data={buildFaqSchema(FAQS)} />
@@ -375,6 +399,63 @@ function MuteExtractAudioPage() {
 					)}
 				</section>
 			)}
+
+			<section aria-labelledby="mute-modes-heading" className="space-y-4">
+				<h2
+					id="mute-modes-heading"
+					className="m-0 text-2xl font-semibold tracking-tight text-(--text-primary)"
+				>
+					Two lossless workflows in one local tool
+				</h2>
+				<div className="grid gap-3 md:grid-cols-3">
+					<div className="space-y-1.5 rounded-xl border border-(--border-color) bg-(--bg-card) p-4">
+						<h3 className="m-0 text-sm font-semibold text-(--text-primary)">
+							Instant lossless video mute
+						</h3>
+						<p className="m-0 text-sm leading-relaxed text-(--text-secondary)">
+							Discards the audio track and remuxes the original video stream
+							bit-for-bit, removing background voices or alerts in under a
+							second with zero re-encoding.
+						</p>
+					</div>
+					<div className="space-y-1.5 rounded-xl border border-(--border-color) bg-(--bg-card) p-4">
+						<h3 className="m-0 text-sm font-semibold text-(--text-primary)">
+							Native codec or WAV extraction
+						</h3>
+						<p className="m-0 text-sm leading-relaxed text-(--text-secondary)">
+							Pulls the embedded AAC (M4A), Opus/Vorbis (OGG), MP3, or FLAC
+							audio track untouched, or exports uncompressed WAV for DAWs and
+							video editors.
+						</p>
+					</div>
+					<div className="space-y-1.5 rounded-xl border border-(--border-color) bg-(--bg-card) p-4">
+						<h3 className="m-0 text-sm font-semibold text-(--text-primary)">
+							Clean metadata by default
+						</h3>
+						<p className="m-0 text-sm leading-relaxed text-(--text-secondary)">
+							Strips GPS tags, device names, C2PA boxes, and creation timestamps
+							from the output container so neither the muted clip nor the
+							extracted track leaks source metadata.
+						</p>
+					</div>
+				</div>
+				<div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+					<Link
+						to="/audio-metadata-remover"
+						className="inline-flex items-center gap-1 font-semibold text-(--brand-color) no-underline hover:underline"
+					>
+						Clean existing MP3, WAV &amp; FLAC files
+						<ArrowRight className="h-4 w-4" aria-hidden="true" />
+					</Link>
+					<Link
+						to="/video-metadata-remover"
+						className="inline-flex items-center gap-1 font-semibold text-(--brand-color) no-underline hover:underline"
+					>
+						Keep audio &amp; strip video metadata only
+						<ArrowRight className="h-4 w-4" aria-hidden="true" />
+					</Link>
+				</div>
+			</section>
 
 			<FaqAccordion heading="Common questions" items={FAQS} />
 		</div>

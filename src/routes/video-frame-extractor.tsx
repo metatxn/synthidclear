@@ -1,5 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
+	ArrowRight,
 	Camera,
 	ChevronLeft,
 	ChevronRight,
@@ -23,6 +24,7 @@ import { toSafeBlobUrl } from "#/lib/safeUrl";
 import {
 	buildBreadcrumbSchema,
 	buildFaqSchema,
+	buildHowToSchema,
 	buildRouteHead,
 	buildSoftwareAppSchema,
 } from "#/lib/seo";
@@ -37,7 +39,21 @@ import { createZipBlob } from "#/lib/zip";
 const PATH = "/video-frame-extractor";
 const TITLE = "Clean Video Frame Extractor";
 const DESCRIPTION =
-	"Extract full-resolution, metadata-free PNG, JPEG, or WebP still images from any exact frame of an MP4, MOV, WebM, or MKV video locally in your browser.";
+	"Extract full-resolution, metadata-free PNG, JPEG, or WebP still frames from MP4, MOV, WebM & MKV videos locally in your browser.";
+
+const FRAME_STEPS = [
+	"Drop an MP4, MOV, WebM, or MKV video into the extractor. Decoding runs locally via WebCodecs with zero uploads.",
+	"Click any thumbnail on the 10-frame filmstrip or step frame-by-frame with -1f and +1f to land on the exact sharpest frame.",
+	"Pick PNG (lossless), JPEG (94%), or WebP (94%) as your still output format.",
+	"Download the current frame as a metadata-free image or save a 10-frame thumbnail pack as a single ZIP.",
+] as const;
+
+const FRAME_FEATURES = [
+	"Frame-accurate WebCodecs decoding for MP4, MOV, WebM, and MKV videos locally in your browser",
+	"10-frame clickable filmstrip and true-FPS -1f / +1f stepping",
+	"Exports clean, metadata-free PNG, JPEG, or WebP stills with zero EXIF, GPS, or C2PA tags",
+	"One-click 10-frame full-resolution ZIP thumbnail pack with zero uploads",
+] as const;
 
 const FAQS: readonly FaqItem[] = [
 	{
@@ -62,7 +78,7 @@ type FrameOutputMime = "image/png" | "image/jpeg" | "image/webp";
 export const Route = createFileRoute("/video-frame-extractor")({
 	head: () =>
 		buildRouteHead({
-			title: `${TITLE} (No Upload, Zero Metadata) | SynthIDClear`,
+			title: "Clean Video Frame Extractor (No Upload) | SynthIDClear",
 			description: DESCRIPTION,
 			path: PATH,
 		}),
@@ -287,6 +303,15 @@ function VideoFrameExtractorPage() {
 					name: `SynthIDClear — ${TITLE}`,
 					description: DESCRIPTION,
 					path: PATH,
+					featureList: FRAME_FEATURES,
+				})}
+			/>
+			<JsonLd
+				data={buildHowToSchema({
+					name: "How to extract clean still frames from a video",
+					description: DESCRIPTION,
+					path: PATH,
+					steps: FRAME_STEPS,
 				})}
 			/>
 			<JsonLd data={buildFaqSchema(FAQS)} />
@@ -509,6 +534,60 @@ function VideoFrameExtractorPage() {
 					)}
 				</section>
 			)}
+
+			<section aria-labelledby="frame-details-heading" className="space-y-4">
+				<h2
+					id="frame-details-heading"
+					className="m-0 text-2xl font-semibold tracking-tight text-(--text-primary)"
+				>
+					Why extract frames locally instead of taking screenshots
+				</h2>
+				<div className="grid gap-3 md:grid-cols-3">
+					<div className="space-y-1.5 rounded-xl border border-(--border-color) bg-(--bg-card) p-4">
+						<h3 className="m-0 text-sm font-semibold text-(--text-primary)">
+							Native video resolution
+						</h3>
+						<p className="m-0 text-sm leading-relaxed text-(--text-secondary)">
+							Captures the full decoded pixel buffer (1080p, 4K, or vertical
+							Reel dimensions) rather than a downscaled player viewport.
+						</p>
+					</div>
+					<div className="space-y-1.5 rounded-xl border border-(--border-color) bg-(--bg-card) p-4">
+						<h3 className="m-0 text-sm font-semibold text-(--text-primary)">
+							Zero metadata carry-over
+						</h3>
+						<p className="m-0 text-sm leading-relaxed text-(--text-secondary)">
+							Exported PNG, JPEG, and WebP stills never inherit the source
+							video&apos;s C2PA boxes, GPS coordinates, or camera timestamps.
+						</p>
+					</div>
+					<div className="space-y-1.5 rounded-xl border border-(--border-color) bg-(--bg-card) p-4">
+						<h3 className="m-0 text-sm font-semibold text-(--text-primary)">
+							10-frame thumbnail packs
+						</h3>
+						<p className="m-0 text-sm leading-relaxed text-(--text-secondary)">
+							Generate 10 evenly spaced full-resolution stills as a single ZIP
+							for YouTube thumbnails, storyboards, or client proofs.
+						</p>
+					</div>
+				</div>
+				<div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+					<Link
+						to="/video-metadata-remover"
+						className="inline-flex items-center gap-1 font-semibold text-(--brand-color) no-underline hover:underline"
+					>
+						Strip metadata from the video itself
+						<ArrowRight className="h-4 w-4" aria-hidden="true" />
+					</Link>
+					<Link
+						to="/advanced-media-guide"
+						className="inline-flex items-center gap-1 font-semibold text-(--brand-color) no-underline hover:underline"
+					>
+						Advanced Video &amp; Audio Guide
+						<ArrowRight className="h-4 w-4" aria-hidden="true" />
+					</Link>
+				</div>
+			</section>
 
 			<FaqAccordion heading="Common questions" items={FAQS} />
 		</div>

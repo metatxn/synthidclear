@@ -14,7 +14,7 @@ import {
 const PATH = "/visible-icon-remover";
 const TITLE = "Visible Icon & Corner Logo Remover";
 const DESCRIPTION =
-	"Remove visible corner marks, Gemini sparkles, Veo logos, and moving video icons from photos and videos locally in your browser via WebCodecs with zero uploads.";
+	"Remove visible Gemini sparkles, Veo logos, and corner marks from photos & videos locally via WebCodecs with metadata stripped on export.";
 
 const ICON_STEPS = [
 	"Drop an image (PNG, JPEG, WebP, AVIF) or video (MP4, MOV, WebM, MKV) into the local editor above.",
@@ -57,8 +57,7 @@ const ICON_FAQS: readonly FaqItem[] = [
 export const Route = createFileRoute("/visible-icon-remover")({
 	head: () =>
 		buildRouteHead({
-			title:
-				"Remove Visible Corner Logos & AI Sparkles (Photo & Video) | SynthIDClear",
+			title: "Remove Visible Corner Logos & Sparkles | SynthIDClear",
 			description: DESCRIPTION,
 			path: PATH,
 		}),

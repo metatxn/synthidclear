@@ -34,7 +34,7 @@ export const Route = createRootRoute({
 			{
 				name: "description",
 				content:
-					"Free, private metadata cleaner for PNG, JPEG, WebP, HEIC, AVIF, MP4, MOV & PDF. Strip C2PA, AI tags, prompts & GPS locally in your browser with zero quality loss.",
+					"Free local metadata cleaner for PNG, JPEG, WebP, HEIC, AVIF, MP4, MOV & PDF. Strip C2PA, AI tags, prompts & GPS in your browser with 0% quality loss.",
 			},
 		],
 		links: [

@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Download, HardDriveDownload, Shrink } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Download, HardDriveDownload, Shrink } from "lucide-react";
 import type { QualityLevel } from "mediabunny";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { FaqAccordion, type FaqItem } from "#/components/FaqAccordion";
@@ -19,6 +19,7 @@ import { toSafeBlobUrl } from "#/lib/safeUrl";
 import {
 	buildBreadcrumbSchema,
 	buildFaqSchema,
+	buildHowToSchema,
 	buildRouteHead,
 	buildSoftwareAppSchema,
 } from "#/lib/seo";
@@ -33,7 +34,21 @@ import {
 const PATH = "/compress-video";
 const TITLE = "Clean Video Compressor & Converter";
 const DESCRIPTION =
-	"Compress and convert MOV, MKV, WebM, and MP4 videos to lightweight, metadata-free MP4 or WebM right in your browser with zero uploads.";
+	"Compress and convert MOV, MKV, WebM & MP4 clips to clean, metadata-free MP4 or WebM right in your browser with zero uploads.";
+
+const COMPRESS_STEPS = [
+	"Drop an MP4, MOV, MKV, or WebM clip into the local compressor above.",
+	"Select MP4 (Fast Start) or WebM output, pick a quality preset, and set optional resolution (1080p, 720p, 480p) or FPS caps.",
+	"Keep Strip hidden metadata & creation date checked (and optionally mute audio) to scrub GPS, C2PA, and camera tags during export.",
+	"Click Compress or Save directly to disk for large 4K clips without running out of browser memory.",
+] as const;
+
+const COMPRESS_FEATURES = [
+	"Converts MOV, MKV, WebM, and large MP4 files to compact Fast-Start MP4 or WebM locally via WebCodecs",
+	"Configurable quality presets, resolution caps (1080p/720p/480p), and frame-rate caps (30/24 fps)",
+	"Strips hidden metadata, C2PA tags, GPS, and creation timestamps automatically on export",
+	"Supports direct-to-disk streaming for large 4K exports on Chrome and Edge with zero uploads",
+] as const;
 
 const FAQS: readonly FaqItem[] = [
 	{
@@ -56,7 +71,7 @@ const FAQS: readonly FaqItem[] = [
 export const Route = createFileRoute("/compress-video")({
 	head: () =>
 		buildRouteHead({
-			title: `${TITLE} (MOV/MKV to MP4, No Upload) | SynthIDClear`,
+			title: "Clean Video Compressor (MOV/MKV to MP4) | SynthIDClear",
 			description: DESCRIPTION,
 			path: PATH,
 		}),
@@ -164,6 +179,15 @@ function CompressVideoPage() {
 					name: `SynthIDClear — ${TITLE}`,
 					description: DESCRIPTION,
 					path: PATH,
+					featureList: COMPRESS_FEATURES,
+				})}
+			/>
+			<JsonLd
+				data={buildHowToSchema({
+					name: "How to compress and convert video locally without metadata",
+					description: DESCRIPTION,
+					path: PATH,
+					steps: COMPRESS_STEPS,
 				})}
 			/>
 			<JsonLd data={buildFaqSchema(FAQS)} />
@@ -446,6 +470,62 @@ function CompressVideoPage() {
 					)}
 				</section>
 			)}
+
+			<section aria-labelledby="compress-details-heading" className="space-y-4">
+				<h2
+					id="compress-details-heading"
+					className="m-0 text-2xl font-semibold tracking-tight text-(--text-primary)"
+				>
+					Fast-Start web exports without server upload limits
+				</h2>
+				<div className="grid gap-3 md:grid-cols-3">
+					<div className="space-y-1.5 rounded-xl border border-(--border-color) bg-(--bg-card) p-4">
+						<h3 className="m-0 text-sm font-semibold text-(--text-primary)">
+							MOV &amp; MKV to MP4
+						</h3>
+						<p className="m-0 text-sm leading-relaxed text-(--text-secondary)">
+							Converts iPhone MOV recordings, OBS MKV captures, and WebM clips
+							into universally playable Fast-Start MP4 files ready for Discord,
+							Slack, X, or email.
+						</p>
+					</div>
+					<div className="space-y-1.5 rounded-xl border border-(--border-color) bg-(--bg-card) p-4">
+						<h3 className="m-0 text-sm font-semibold text-(--text-primary)">
+							Automatic privacy cleanup
+						</h3>
+						<p className="m-0 text-sm leading-relaxed text-(--text-secondary)">
+							Strips GPS coordinates, QuickTime device atoms, C2PA manifests,
+							and creation timestamps during encoding so compressed exports stay
+							clean.
+						</p>
+					</div>
+					<div className="space-y-1.5 rounded-xl border border-(--border-color) bg-(--bg-card) p-4">
+						<h3 className="m-0 text-sm font-semibold text-(--text-primary)">
+							Direct-to-disk 4K streaming
+						</h3>
+						<p className="m-0 text-sm leading-relaxed text-(--text-secondary)">
+							On Chrome and Edge, encoded chunks stream directly to your local
+							drive via File System Access instead of filling browser RAM.
+						</p>
+					</div>
+				</div>
+				<div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+					<Link
+						to="/video-metadata-remover"
+						className="inline-flex items-center gap-1 font-semibold text-(--brand-color) no-underline hover:underline"
+					>
+						Need 0% re-encoding? Use lossless Video Metadata Remover
+						<ArrowRight className="h-4 w-4" aria-hidden="true" />
+					</Link>
+					<Link
+						to="/advanced-media-guide"
+						className="inline-flex items-center gap-1 font-semibold text-(--brand-color) no-underline hover:underline"
+					>
+						Read the Advanced Video &amp; Audio Guide
+						<ArrowRight className="h-4 w-4" aria-hidden="true" />
+					</Link>
+				</div>
+			</section>
 
 			<FaqAccordion heading="Common questions" items={FAQS} />
 		</div>

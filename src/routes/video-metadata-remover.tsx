@@ -59,10 +59,9 @@ const VIDEO_FAQS: readonly FaqItem[] = [
 export const Route = createFileRoute("/video-metadata-remover")({
 	head: () =>
 		buildRouteHead({
-			title:
-				"Video Metadata & C2PA Remover: MP4, MOV, MKV & WebM | SynthIDClear",
+			title: "Video Metadata & C2PA Remover (MP4, MOV) | SynthIDClear",
 			description:
-				"Remove C2PA Content Credentials, AI metadata, GPS coordinates, and camera tags from MP4, MOV, MKV, and WebM videos locally in your browser with zero uploads and zero re-encoding.",
+				"Remove C2PA Content Credentials, AI metadata, GPS & camera tags from MP4, MOV, MKV & WebM videos locally with zero uploads or re-encoding.",
 			path: "/video-metadata-remover",
 		}),
 	component: VideoMetadataRemoverPage,

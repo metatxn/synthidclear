@@ -53,10 +53,9 @@ const AUDIO_FAQS: readonly FaqItem[] = [
 export const Route = createFileRoute("/audio-metadata-remover")({
 	head: () =>
 		buildRouteHead({
-			title:
-				"Audio Metadata Remover: MP3, WAV, FLAC, OGG & M4A (No Upload) | SynthIDClear",
+			title: "Audio Metadata Remover (MP3, WAV, FLAC) | SynthIDClear",
 			description:
-				"Losslessly strip ID3 tags, Vorbis comments, RIFF INFO, cover art, lyrics, and AI audio tags from MP3, WAV, FLAC, OGG, M4A, and AAC files in your browser.",
+				"Losslessly strip ID3 tags, Vorbis comments, RIFF INFO, cover art, lyrics & AI tags from MP3, WAV, FLAC, OGG, M4A & AAC locally.",
 			path: "/audio-metadata-remover",
 		}),
 	component: AudioMetadataRemoverPage,

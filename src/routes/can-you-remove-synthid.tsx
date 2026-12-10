@@ -14,7 +14,7 @@ const PATH = "/can-you-remove-synthid";
 const PUBLISHED_DATE = "2026-12-10";
 const TITLE = "Can You Remove Google SynthID? Metadata vs. Pixel Watermarks";
 const DESCRIPTION =
-	"An honest technical answer on whether Google SynthID watermarks can be removed, how SynthID differs from removable C2PA and IPTC metadata, and how to inspect Gemini and Veo files locally.";
+	"Can Google SynthID be removed? Learn how pixel watermarks differ from removable C2PA & IPTC metadata, and inspect Gemini or Veo files locally.";
 
 const SYNTHID_FAQS: readonly FaqItem[] = [
 	{
@@ -82,7 +82,7 @@ const LAYER_ROWS = [
 export const Route = createFileRoute("/can-you-remove-synthid")({
 	head: () =>
 		buildRouteHead({
-			title: `${TITLE} | SynthIDClear`,
+			title: "Can You Remove Google SynthID? Explained | SynthIDClear",
 			description: DESCRIPTION,
 			path: PATH,
 			type: "article",
@@ -175,7 +175,7 @@ function CanYouRemoveSynthIdPage() {
 				</div>
 
 				<div className="overflow-x-auto rounded-2xl border border-(--border-color) bg-(--bg-card)">
-					<table className="w-full min-w-[760px] border-collapse text-left text-sm">
+					<table className="w-full min-w-[680px] border-collapse text-left text-sm">
 						<thead>
 							<tr className="border-b border-(--border-color) bg-(--bg-surface) text-xs font-semibold tracking-wide text-(--text-secondary) uppercase">
 								<th scope="col" className="px-4 py-3">
