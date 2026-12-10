@@ -5,13 +5,20 @@ const SITE_URL = "https://synthidclear.com";
 const MAX_TITLE_CHARS = 62;
 const MAX_DESC_CHARS = 160;
 
+const HTML_ENTITIES = {
+	"&amp;": "&",
+	"&lt;": "<",
+	"&gt;": ">",
+	"&quot;": '"',
+	"&#39;": "'",
+	"&apos;": "'",
+};
+
 function decodeHtmlEntities(input) {
-	return input
-		.replace(/&amp;/g, "&")
-		.replace(/&lt;/g, "<")
-		.replace(/&gt;/g, ">")
-		.replace(/&quot;/g, '"')
-		.replace(/&#39;|&apos;/g, "'");
+	return input.replace(
+		/&(?:amp|lt|gt|quot|#39|apos);/g,
+		(entity) => HTML_ENTITIES[entity] ?? entity,
+	);
 }
 
 function main() {
@@ -48,12 +55,18 @@ function main() {
 	const sitemapPaths = new Set(
 		Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => {
 			const loc = m[1].trim();
-			if (!loc.startsWith(SITE_URL)) {
+			let parsed;
+			try {
+				parsed = new URL(loc);
+			} catch {
+				errors.push(`Sitemap URL is invalid: ${loc}`);
+				return loc;
+			}
+			if (parsed.origin !== SITE_URL) {
 				errors.push(`Sitemap URL has unexpected origin: ${loc}`);
 				return loc;
 			}
-			const path = loc.slice(SITE_URL.length) || "/";
-			return path;
+			return parsed.pathname || "/";
 		}),
 	);
 
