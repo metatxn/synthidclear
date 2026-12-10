@@ -229,6 +229,14 @@ export function Footer() {
 								</li>
 								<li>
 									<Link
+										to="/can-you-remove-synthid"
+										className="text-(--text-secondary) no-underline hover:text-(--text-primary)"
+									>
+										Can You Remove SynthID?
+									</Link>
+								</li>
+								<li>
+									<Link
 										to="/advanced-media-guide"
 										className="text-(--text-secondary) no-underline hover:text-(--text-primary)"
 									>

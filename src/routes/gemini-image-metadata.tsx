@@ -35,6 +35,9 @@ export const Route = createFileRoute("/gemini-image-metadata")({
 			description:
 				"See what metadata Google Gemini & Imagen images carry (IPTC, XMP, C2PA), remove those tags losslessly in your browser, and see how they differ from SynthID.",
 			path: PATH,
+			type: "article",
+			publishedTime: "2026-11-23",
+			modifiedTime: "2026-12-10",
 		}),
 	component: GeminiImageMetadataPage,
 });
@@ -45,6 +48,7 @@ function GeminiImageMetadataPage() {
 			path={PATH}
 			heading="What's inside a Gemini or Imagen image, and how metadata differs from SynthID"
 			intro="Images created with Google Gemini and Imagen use two separate provenance layers: standard file metadata (IPTC/XMP tags and C2PA credentials) and pixel-level watermarks (SynthID and sometimes a visible corner sparkle). Drop your image below to inspect and remove the file metadata cleanly."
+			quickAnswer="Gemini and Imagen exports embed IPTC DigitalSourceType (trainedAlgorithmicMedia), Google AI credit XMP tags, and C2PA manifests on supported surfaces, all of which SynthIDClear removes losslessly. Invisible Google SynthID patterns live inside the pixels themselves and remain intact after metadata cleaning."
 			signalsHeading="Three layers inside Gemini & Imagen files"
 			signals={[
 				{

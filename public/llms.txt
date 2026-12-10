@@ -1,0 +1,46 @@
+# SynthIDClear
+
+> 100% browser-based metadata inspector, lossless metadata remover, and local media privacy toolkit for photos, videos, audio, and PDFs. Zero server uploads. Runs locally in Web Workers and WebCodecs.
+
+## Core distinction: Three AI provenance layers
+
+1. **Container metadata (Removable losslessly):** C2PA Content Credentials (PNG `caBX`, JPEG `APP11` JUMBF, WebP `C2PA`, HEIC/AVIF/MP4 `uuid`), IPTC/XMP `DigitalSourceType` (`trainedAlgorithmicMedia`, `compositeWithTrainedAlgorithmicMedia`), PNG prompt chunks (`tEXt`, `iTXt`, `zTXt` from Stable Diffusion, ComfyUI, Midjourney), EXIF, GPS coordinates, QuickTime/Matroska video atoms, ID3/Vorbis/RIFF audio tags, and PDF `/Info` + XMP streams. SynthIDClear removes these without re-encoding pixels or audio packets while preserving ICC color profiles (Display P3 / sRGB).
+2. **Invisible pixel or audio watermarks (Not removed by metadata cleaning):** Signals such as Google SynthID (used in Gemini, Imagen, Veo, and Lyria) are embedded directly into pixel values or audio waveforms. Stripping container metadata does not remove SynthID.
+3. **Visible corner logos and frame overlays:** Marks drawn into image or video frames (Gemini sparkle, Veo corner mark, Sora moving logo). Metadata stripping does not alter pixels; SynthIDClear's local Visible Icon Remover can repair small visible marks on simple backgrounds.
+
+## Primary tools
+
+- [All-in-One AI Metadata & EXIF Cleaner](https://synthidclear.com/): Inspect and losslessly strip C2PA, AI tags, prompts, EXIF, and GPS from PNG, JPEG, WebP, HEIC, AVIF, MP4, MOV, MKV, WebM, audio, and PDF locally.
+- [C2PA & AI Metadata Remover](https://synthidclear.com/remove-c2pa-metadata): Remove C2PA Content Credentials and IPTC `DigitalSourceType` tags from photos and videos with zero pixel re-encoding.
+- [Video Metadata & C2PA Remover](https://synthidclear.com/video-metadata-remover): Strip C2PA UUID boxes, AI tags, GPS, QuickTime `udta`/`meta`, and Matroska tags from MP4, MOV, MKV, and WebM losslessly.
+- [AI-Only Metadata Remover](https://synthidclear.com/ai-only-metadata-remover): Strip C2PA, AI tags, and prompts while keeping camera EXIF, lens, copyright, and ICC color profiles intact.
+- [AI Metadata & C2PA Checker](https://synthidclear.com/ai-metadata-checker): Inspect hidden C2PA manifests, IPTC AI source tags, saved prompts, GPS, EXIF, and exact metadata byte overhead.
+- [EXIF Cleaner](https://synthidclear.com/strip-exif-online): Strip camera model, serial numbers, timestamps, XMP, and GPS from photos while keeping Display P3 / sRGB color profiles.
+- [Remove GPS from Photo & Video](https://synthidclear.com/remove-gps-from-photo): Find and delete latitude, longitude, altitude, and location tags locally.
+- [PNG Prompt & ComfyUI Remover](https://synthidclear.com/png-prompt-remover): Delete Stable Diffusion `parameters` chunks and ComfyUI JSON workflow graphs from PNGs.
+- [Audio Metadata Remover](https://synthidclear.com/audio-metadata-remover): Losslessly strip ID3v1/ID3v2, `TXXX`, Vorbis comments, RIFF INFO, lyrics, and cover art from MP3, WAV, FLAC, OGG, M4A, and AAC.
+- [HEIC Metadata Remover](https://synthidclear.com/heic-metadata-remover): Binary ISOBMFF stripping for iPhone HEIC and AVIF photos with Display P3 preserved.
+- [HEIC to JPG Converter](https://synthidclear.com/heic-to-jpg): Cross-browser HEIC/HEIF to JPG, PNG, or WebP conversion with GPS and EXIF stripped automatically.
+- [PDF Metadata Remover](https://synthidclear.com/pdf-metadata-remover): Strip PDF `/Info`, XMP `/Metadata`, and `/PieceInfo` locally.
+- [Visible Icon & Corner Logo Remover](https://synthidclear.com/visible-icon-remover): Local WebCodecs editor to repair visible corner marks (such as Gemini sparkle or Veo/Sora logos) plus trim, crop, rotate, and mute videos.
+- [Clean Video Compressor](https://synthidclear.com/compress-video): Convert MOV, MKV, WebM, or MP4 into compact, metadata-free MP4 or WebM locally.
+- [Mute Video & Extract Clean Audio](https://synthidclear.com/mute-extract-audio): Losslessly remove video audio tracks or extract clean M4A, OGG, or WAV audio.
+- [Clean Video Frame Extractor](https://synthidclear.com/video-frame-extractor): Save full-resolution, metadata-free PNG, JPEG, or WebP stills from video clips.
+- [All Free Tools Directory](https://synthidclear.com/tools): Complete catalog of client-side media privacy tools.
+
+## Technical references and platform guides
+
+- [Can You Remove Google SynthID? Metadata vs. Pixel Watermarks](https://synthidclear.com/can-you-remove-synthid): Technical explanation of what SynthID is, why metadata cleaners cannot erase pixel watermarks, and which Gemini/Veo tags and corner marks can be cleaned.
+- [2026 AI Metadata Matrix: C2PA, Prompts & SynthID by Generator](https://synthidclear.com/ai-metadata-matrix): Side-by-side comparison of ChatGPT/DALL-E, Sora, Gemini/Imagen, Veo, Adobe Firefly, Photoshop Generative Fill, Midjourney, ComfyUI, Stable Diffusion, Flux, Runway/Kling, and iPhone cameras.
+- [How SynthIDClear Works](https://synthidclear.com/how-it-works): Complete binary reference table of chunks and atoms stripped vs. preserved for JPEG, PNG, WebP, HEIC/AVIF, MP4/MOV, MKV/WebM, audio, and PDF.
+- [Advanced Video & Audio Operations Guide](https://synthidclear.com/advanced-media-guide): Moving-watermark keyframing, lossless copy vs. WebCodecs re-encode, 4K direct-to-disk streaming, Streams forensics, and offline FFmpeg recipes.
+- [Instagram AI Info Label Guide](https://synthidclear.com/instagram-ai-label): How Meta reads C2PA Content Credentials and IPTC `DigitalSourceType` tags.
+- [TikTok AI-Generated Label Guide](https://synthidclear.com/tiktok-ai-label): How TikTok reads C2PA in MP4/MOV videos and photos.
+- [Photoshop Generative Fill & Firefly AI Tags Guide](https://synthidclear.com/photoshop-ai-metadata): How to strip `compositeWithTrainedAlgorithmicMedia` and C2PA while preserving camera EXIF.
+- [ChatGPT Image Metadata Guide](https://synthidclear.com/chatgpt-image-metadata): Inspecting and removing OpenAI C2PA manifests and XMP tags.
+- [Gemini & Imagen Metadata vs. SynthID Guide](https://synthidclear.com/gemini-image-metadata): Separating IPTC/XMP/C2PA headers from SynthID pixel watermarks and visible corner sparkles.
+- [Midjourney Image Metadata Guide](https://synthidclear.com/midjourney-metadata): Removing PNG Description prompts, Author, Job ID, and IPTC tags.
+- [Sora Video Metadata Guide](https://synthidclear.com/sora-video-metadata): Inspecting and stripping OpenAI Sora MP4 C2PA UUID boxes.
+- [Google Veo Video Metadata Guide](https://synthidclear.com/veo-video-metadata): Separating Veo MP4 container tags from SynthID video/audio watermarks.
+- [AI Audio Metadata Guide (Suno, Udio, ElevenLabs, Lyria)](https://synthidclear.com/ai-audio-metadata): ID3v2, `TXXX`, Vorbis, and RIFF INFO tags vs. SynthID Audio.
+- [All Guides Hub](https://synthidclear.com/guides): Index of all platform and generator metadata guides.

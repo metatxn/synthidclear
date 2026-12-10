@@ -179,13 +179,29 @@ export function LandingSections() {
 						are not removed by metadata cleaning.
 					</p>
 				</div>
-				<Link
-					to="/how-it-works"
-					className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-(--brand-color) no-underline hover:underline"
-				>
-					How it works
-					<ArrowRight className="h-4 w-4" aria-hidden="true" />
-				</Link>
+				<div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2">
+					<Link
+						to="/can-you-remove-synthid"
+						className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-(--brand-color) no-underline hover:underline"
+					>
+						Can you remove SynthID?
+						<ArrowRight className="h-4 w-4" aria-hidden="true" />
+					</Link>
+					<Link
+						to="/ai-metadata-matrix"
+						className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-(--brand-color) no-underline hover:underline"
+					>
+						2026 AI Metadata Matrix
+						<ArrowRight className="h-4 w-4" aria-hidden="true" />
+					</Link>
+					<Link
+						to="/how-it-works"
+						className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-(--brand-color) no-underline hover:underline"
+					>
+						How it works
+						<ArrowRight className="h-4 w-4" aria-hidden="true" />
+					</Link>
+				</div>
 			</section>
 
 			{/* More Tools */}

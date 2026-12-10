@@ -35,6 +35,9 @@ export const Route = createFileRoute("/instagram-ai-label")({
 			description:
 				"See why Instagram put an AI info label on your photo or Reel. Find the C2PA and IPTC tags that trigger it and remove them in your browser with no upload.",
 			path: PATH,
+			type: "article",
+			publishedTime: "2026-11-21",
+			modifiedTime: "2026-12-10",
 		}),
 	component: InstagramAiLabelPage,
 });
@@ -45,6 +48,7 @@ function InstagramAiLabelPage() {
 			path={PATH}
 			heading="Why Instagram added an AI info label, and how to check your file"
 			intro="Instagram and Facebook show an AI info label when a photo or video carries AI metadata, or when the person posting turns the label on. Real photos get it too, often after one generative edit in Photoshop or a phone's AI eraser. Drop the file below to see which tags it holds and remove them before you post."
+			quickAnswer="Instagram automatically applies an AI info label when it reads C2PA Content Credentials or IPTC DigitalSourceType tags (trainedAlgorithmicMedia or compositeWithTrainedAlgorithmicMedia) inside an uploaded image or Reel. Stripping those container headers removes the metadata trigger losslessly, though Meta may still check invisible watermarks separately."
 			signalsHeading="What Instagram reads from your file"
 			signals={[
 				{

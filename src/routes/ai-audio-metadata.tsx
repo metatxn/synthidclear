@@ -41,6 +41,9 @@ export const Route = createFileRoute("/ai-audio-metadata")({
 			description:
 				"Inspect and losslessly remove ID3 tags, TXXX frames, Vorbis comments, RIFF INFO, lyrics, and cover art from AI-generated MP3, WAV, FLAC, OGG, and M4A audio in your browser.",
 			path: PATH,
+			type: "article",
+			publishedTime: "2026-11-23",
+			modifiedTime: "2026-12-10",
 		}),
 	component: AiAudioMetadataPage,
 });
@@ -51,6 +54,7 @@ function AiAudioMetadataPage() {
 			path={PATH}
 			heading="What AI audio files carry, and how to clean them losslessly"
 			intro="Tracks exported from Suno AI, Udio, ElevenLabs, Google Lyria, and MusicGen often carry ID3 tags, custom TXXX fields, RIFF INFO chunks, Vorbis comments, lyrics, and cover art. Inspect and strip them losslessly in your browser with zero uploads."
+			quickAnswer="AI audio tracks from Suno, Udio, and ElevenLabs commonly store ID3v2/TXXX frames, RIFF INFO chunks, Vorbis comments, lyrics, and cover art inside the container header. SynthIDClear strips those tags losslessly with 0% re-encoding, while waveform watermarks like Google SynthID Audio live in the sound signal itself."
 			signalsHeading="Where hidden tags live in audio files"
 			signals={[
 				{

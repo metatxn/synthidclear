@@ -35,6 +35,9 @@ export const Route = createFileRoute("/chatgpt-image-metadata")({
 			description:
 				"Images from ChatGPT and DALL·E carry C2PA metadata that names OpenAI as the source. See what's in your file and remove it in your browser with no upload.",
 			path: PATH,
+			type: "article",
+			publishedTime: "2026-11-21",
+			modifiedTime: "2026-12-10",
 		}),
 	component: ChatgptImageMetadataPage,
 });
@@ -45,6 +48,7 @@ function ChatgptImageMetadataPage() {
 			path={PATH}
 			heading="What's inside a ChatGPT image file, and how to remove it"
 			intro="Images you create in ChatGPT or through OpenAI's image API ship with C2PA Content Credentials. The manifest records that an OpenAI model generated the image. Drop a file below to read the metadata and strip it without re-encoding the pixels."
+			quickAnswer="ChatGPT and DALL-E images embed signed OpenAI C2PA Content Credentials (in PNG caBX, JPEG APP11, or WebP C2PA chunks) plus IPTC trainedAlgorithmicMedia fields. SynthIDClear inspects and strips every OpenAI metadata block locally in your browser with zero pixel loss."
 			signalsHeading="What OpenAI puts in the file"
 			signals={[
 				{

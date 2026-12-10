@@ -36,6 +36,9 @@ export const Route = createFileRoute("/photoshop-ai-metadata")({
 			description:
 				"Remove C2PA Content Credentials & compositeWithTrainedAlgorithmicMedia tags added by Photoshop Generative Fill or Firefly while keeping camera EXIF intact.",
 			path: PATH,
+			type: "article",
+			publishedTime: "2026-11-23",
+			modifiedTime: "2026-12-10",
 		}),
 	component: PhotoshopAiMetadataPage,
 });
@@ -46,6 +49,7 @@ function PhotoshopAiMetadataPage() {
 			path={PATH}
 			heading="Photoshop Generative Fill & Firefly metadata, and how to strip only the AI tags"
 			intro="Even a tiny retouch with Photoshop Generative Fill or Remove Tool can embed Adobe Content Credentials (C2PA) and an IPTC AI source tag, causing Instagram or clients' CMS tools to flag a real photograph as AI. The cleaner below starts in AI-only mode so you can remove Adobe's AI tags while keeping your camera EXIF and color profile."
+			quickAnswer="Photoshop Generative Fill and Firefly write two AI signals into exported photos: a signed C2PA Content Credentials manifest (APP11/caBX) and the IPTC DigitalSourceType value compositeWithTrainedAlgorithmicMedia. Cleaning in AI-only mode strips both losslessly while leaving your camera EXIF, lens data, copyright, and Display P3/Adobe RGB profile untouched."
 			signalsHeading="What Photoshop & Firefly write into exports"
 			signals={[
 				{

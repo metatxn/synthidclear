@@ -6,25 +6,51 @@ import { JsonLd } from "#/components/JsonLd";
 import {
 	buildBreadcrumbSchema,
 	buildFaqSchema,
+	buildHowToSchema,
 	buildRouteHead,
 	buildSoftwareAppSchema,
 } from "#/lib/seo";
+
+const EXIF_STEPS = [
+	"Drop your JPEG, HEIC, PNG, WebP, or AVIF photos into the EXIF cleaner. Scanning runs locally on your device.",
+	"Review the detected GPS coordinates, camera make/model, timestamps, XMP edit history, and AI tags.",
+	"Click Clean Image (or Clean All for a batch) to strip metadata losslessly without re-compressing pixels.",
+	"Check After Clean (0) and download your cleaned photos with Display P3 or sRGB colors preserved.",
+] as const;
+
+const EXIF_FEATURES = [
+	"Strips EXIF, GPS latitude/longitude, camera serial numbers, timestamps, XMP, and IPTC tags",
+	"Supports JPEG, iPhone HEIC, PNG, WebP, and AVIF in unlimited local batches",
+	"Zero JPEG re-compression and Display P3 / sRGB ICC color profiles preserved by default",
+	"100% offline-capable browser Web Worker processing with zero uploads",
+] as const;
 
 const EXIF_FAQS: readonly FaqItem[] = [
 	{
 		question: "What personal data is hidden inside EXIF headers?",
 		answer:
-			"EXIF headers often store exact GPS latitude and longitude coordinates, capture timestamps, phone or camera model, serial numbers, and editing software names.",
+			"EXIF headers often store exact GPS latitude and longitude coordinates, capture timestamps, phone or camera model, serial numbers, lens info, and editing software names.",
 	},
 	{
 		question: "Will stripping EXIF wash out my iPhone or Display P3 colors?",
 		answer:
-			"Not with SynthIDClear. Our default cleaner strips EXIF and GPS data while keeping your original color profile intact.",
+			"Not with SynthIDClear. Our default EXIF cleaner strips EXIF, XMP, and GPS data while keeping your original ICC color profile (APP2, iCCP, colr) intact so colors never look flat.",
+	},
+	{
+		question: "Does removing EXIF online re-compress my JPEG photos?",
+		answer:
+			"No. SynthIDClear slices metadata segments (APP1, APP11, APP13, COM) out of the binary container without decoding or re-encoding pixel blocks, so image sharpness stays 100% identical.",
+	},
+	{
+		question:
+			"Can I clean EXIF from iPhone HEIC photos without converting them?",
+		answer:
+			"Yes. SynthIDClear strips Exif and XMP items directly inside HEIC ISOBMFF containers in Chrome, Safari, Firefox, and Edge, or lets you convert to clean JPG if needed.",
 	},
 	{
 		question: "Is it safe to clean private photos here?",
 		answer:
-			"Yes. Your photos never leave your device — all cleaning runs locally inside your browser.",
+			"Yes. Your photos never leave your device. All EXIF inspection and removal runs locally inside your browser, even if you disconnect Wi-Fi after loading the page.",
 	},
 ];
 
@@ -50,21 +76,32 @@ function StripExifPage() {
 			/>
 			<JsonLd
 				data={buildSoftwareAppSchema({
-					name: "SynthIDClear — Private EXIF & GPS Scrubber",
+					name: "SynthIDClear — Private EXIF Cleaner & GPS Scrubber",
 					description:
-						"Losslessly remove EXIF, GPS location, and camera metadata from images directly in the browser.",
+						"Losslessly remove EXIF, GPS location, XMP, and camera metadata from photos directly in the browser with zero uploads.",
 					path: "/strip-exif-online",
+					featureList: EXIF_FEATURES,
+				})}
+			/>
+			<JsonLd
+				data={buildHowToSchema({
+					name: "How to clean EXIF metadata from photos online",
+					description:
+						"Remove EXIF, GPS coordinates, and camera serial numbers locally in your browser without re-compressing pixels.",
+					path: "/strip-exif-online",
+					steps: EXIF_STEPS,
 				})}
 			/>
 			<JsonLd data={buildFaqSchema(EXIF_FAQS)} />
 
 			<section className="mx-auto mb-8 flex max-w-3xl flex-col gap-3 text-center">
 				<h1 className="m-0 text-3xl leading-[1.1] font-semibold tracking-[-0.03em] text-balance text-(--text-primary) sm:text-4xl">
-					Remove EXIF &amp; GPS Location Online
+					EXIF Cleaner: Remove Photo EXIF &amp; GPS Online
 				</h1>
 				<p className="mx-auto my-0 max-w-2xl text-base leading-relaxed text-pretty text-(--text-secondary)">
-					Scrub GPS coordinates, camera serial numbers, and timestamps from your
-					photos in batches without uploading them or losing image quality.
+					Private, lossless EXIF cleaner that scrubs GPS coordinates, camera
+					serial numbers, XMP edit history, and timestamps from JPEG, HEIC, PNG,
+					WebP, and AVIF photos in your browser with zero uploads.
 				</p>
 			</section>
 

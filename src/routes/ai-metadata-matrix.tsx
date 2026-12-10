@@ -12,6 +12,7 @@ import {
 
 const PATH = "/ai-metadata-matrix";
 const PUBLISHED_DATE = "2026-11-23";
+const MODIFIED_DATE = "2026-12-10";
 
 type MatrixFilter = "all" | "image" | "video" | "c2pa" | "prompts" | "synthid";
 
@@ -346,6 +347,9 @@ export const Route = createFileRoute("/ai-metadata-matrix")({
 			description:
 				"Compare which AI image & video generators embed C2PA, IPTC AI tags, prompts, or SynthID in 2026 — and what metadata cleaning removes vs. leaves intact.",
 			path: PATH,
+			type: "article",
+			publishedTime: PUBLISHED_DATE,
+			modifiedTime: MODIFIED_DATE,
 		}),
 	component: AiMetadataMatrixPage,
 });
@@ -380,7 +384,14 @@ function AiMetadataMatrixPage() {
 						"Side-by-side technical reference comparing C2PA Content Credentials, IPTC DigitalSourceType tags, saved PNG prompts, and invisible pixel/audio watermarks across major AI image and video generators.",
 					path: PATH,
 					datePublished: PUBLISHED_DATE,
-					dateModified: PUBLISHED_DATE,
+					dateModified: MODIFIED_DATE,
+					about: [
+						"C2PA Content Credentials",
+						"IPTC DigitalSourceType",
+						"Google SynthID",
+						"AI image metadata",
+						"AI video metadata",
+					],
 				})}
 			/>
 			<JsonLd data={buildFaqSchema(MATRIX_FAQS)} />
