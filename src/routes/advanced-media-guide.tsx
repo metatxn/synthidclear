@@ -165,9 +165,14 @@ function AdvancedMediaGuidePage() {
 				>
 					2. Choosing the right operation: Lossless copy vs. WebCodecs re-encode
 				</h2>
-				<div className="overflow-x-auto">
-					<table className="w-full border-collapse text-left text-sm">
-						<caption className="visually-hidden">
+				<section
+					// biome-ignore lint/a11y/noNoninteractiveTabindex: Scrollable table region requires keyboard focus to scroll horizontally
+					tabIndex={0}
+					aria-labelledby="decision-table-caption"
+					className="responsive-table-wrap"
+				>
+					<table className="responsive-table w-full text-left text-sm">
+						<caption id="decision-table-caption" className="visually-hidden">
 							Comparison of SynthIDClear media operations, whether they
 							re-encode pixels, and which tool to use
 						</caption>
@@ -195,9 +200,13 @@ function AdvancedMediaGuidePage() {
 								>
 									Remove MP4, MOV, MKV, or WebM tags
 								</th>
-								<td className="px-4 py-3">Lossless remux / slice</td>
-								<td className="px-4 py-3">0% loss (bit-exact streams)</td>
-								<td className="py-3 pl-4">
+								<td data-label="Mode" className="px-4 py-3">
+									Lossless remux / slice
+								</td>
+								<td data-label="Quality Impact" className="px-4 py-3">
+									0% loss (bit-exact streams)
+								</td>
+								<td data-label="Tool" className="py-3 pl-4">
 									<Link
 										to="/video-metadata-remover"
 										className="font-semibold text-(--brand-color) no-underline hover:underline"
@@ -213,9 +222,13 @@ function AdvancedMediaGuidePage() {
 								>
 									Remove MP3, WAV, FLAC, OGG, M4A, AAC tags
 								</th>
-								<td className="px-4 py-3">Lossless packet copy</td>
-								<td className="px-4 py-3">0% loss (bit-exact audio)</td>
-								<td className="py-3 pl-4">
+								<td data-label="Mode" className="px-4 py-3">
+									Lossless packet copy
+								</td>
+								<td data-label="Quality Impact" className="px-4 py-3">
+									0% loss (bit-exact audio)
+								</td>
+								<td data-label="Tool" className="py-3 pl-4">
 									<Link
 										to="/audio-metadata-remover"
 										className="font-semibold text-(--brand-color) no-underline hover:underline"
@@ -231,9 +244,13 @@ function AdvancedMediaGuidePage() {
 								>
 									Strip background voices or extract audio
 								</th>
-								<td className="px-4 py-3">Lossless track discard</td>
-								<td className="px-4 py-3">0% loss (instant)</td>
-								<td className="py-3 pl-4">
+								<td data-label="Mode" className="px-4 py-3">
+									Lossless track discard
+								</td>
+								<td data-label="Quality Impact" className="px-4 py-3">
+									0% loss (instant)
+								</td>
+								<td data-label="Tool" className="py-3 pl-4">
 									<Link
 										to="/mute-extract-audio"
 										className="font-semibold text-(--brand-color) no-underline hover:underline"
@@ -249,9 +266,13 @@ function AdvancedMediaGuidePage() {
 								>
 									Cut a trailing outro card without inpainting
 								</th>
-								<td className="px-4 py-3">Trim-only (lossless preferred)</td>
-								<td className="px-4 py-3">0% loss on keyframe cuts</td>
-								<td className="py-3 pl-4">
+								<td data-label="Mode" className="px-4 py-3">
+									Trim-only (lossless preferred)
+								</td>
+								<td data-label="Quality Impact" className="px-4 py-3">
+									0% loss on keyframe cuts
+								</td>
+								<td data-label="Tool" className="py-3 pl-4">
 									<Link
 										to="/visible-icon-remover"
 										className="font-semibold text-(--brand-color) no-underline hover:underline"
@@ -267,9 +288,13 @@ function AdvancedMediaGuidePage() {
 								>
 									Repair visible icon, crop, or bake rotation
 								</th>
-								<td className="px-4 py-3">Web Worker WebCodecs</td>
-								<td className="px-4 py-3">Source bitrate + 10% headroom</td>
-								<td className="py-3 pl-4">
+								<td data-label="Mode" className="px-4 py-3">
+									Web Worker WebCodecs
+								</td>
+								<td data-label="Quality Impact" className="px-4 py-3">
+									Source bitrate + 10% headroom
+								</td>
+								<td data-label="Tool" className="py-3 pl-4">
 									<Link
 										to="/visible-icon-remover"
 										className="font-semibold text-(--brand-color) no-underline hover:underline"
@@ -285,9 +310,13 @@ function AdvancedMediaGuidePage() {
 								>
 									Shrink MOV/MKV/4K for Discord, X, or web
 								</th>
-								<td className="px-4 py-3">WebCodecs + Fast-Start MP4</td>
-								<td className="px-4 py-3">Configurable preset + cap</td>
-								<td className="py-3 pl-4">
+								<td data-label="Mode" className="px-4 py-3">
+									WebCodecs + Fast-Start MP4
+								</td>
+								<td data-label="Quality Impact" className="px-4 py-3">
+									Configurable preset + cap
+								</td>
+								<td data-label="Tool" className="py-3 pl-4">
 									<Link
 										to="/compress-video"
 										className="font-semibold text-(--brand-color) no-underline hover:underline"
@@ -303,9 +332,13 @@ function AdvancedMediaGuidePage() {
 								>
 									Grab clean thumbnails or 10-frame still packs
 								</th>
-								<td className="px-4 py-3">CanvasSink frame decode</td>
-								<td className="px-4 py-3">Full-res PNG / JPG / WebP</td>
-								<td className="py-3 pl-4">
+								<td data-label="Mode" className="px-4 py-3">
+									CanvasSink frame decode
+								</td>
+								<td data-label="Quality Impact" className="px-4 py-3">
+									Full-res PNG / JPG / WebP
+								</td>
+								<td data-label="Tool" className="py-3 pl-4">
 									<Link
 										to="/video-frame-extractor"
 										className="font-semibold text-(--brand-color) no-underline hover:underline"
@@ -316,7 +349,7 @@ function AdvancedMediaGuidePage() {
 							</tr>
 						</tbody>
 					</table>
-				</div>
+				</section>
 			</section>
 
 			{/* Section 3: 4K Direct-to-Disk & Streams Forensics */}
