@@ -227,6 +227,8 @@ function IconEditor({
 	const trimStartId = useId();
 	const trimEndId = useId();
 	const cropToggleId = useId();
+	const cropFieldIdPrefix = useId();
+	const coordFieldIdPrefix = useId();
 
 	const resultUrl = useObjectUrl(result);
 	const imageRef = useRef<HTMLImageElement>(null);
@@ -962,7 +964,7 @@ function IconEditor({
 								</div>
 
 								<div className="flex items-center gap-2 text-xs font-medium text-(--text-secondary)">
-									<label htmlFor={timelineId} className="sr-only">
+									<label htmlFor={timelineId} className="visually-hidden">
 										Video position
 									</label>
 									<span className="tabular font-semibold text-(--text-primary)">
@@ -1292,36 +1294,43 @@ function IconEditor({
 
 								{cropEnabled && cropBox && (
 									<div className="flex flex-wrap items-end gap-2">
-										{(["x", "y", "width", "height"] as const).map((field) => (
-											<label
-												key={field}
-												className="grid gap-1 text-xs capitalize text-(--text-secondary)"
-											>
-												Crop {field} (px)
-												<input
-													type="number"
-													min={field === "width" || field === "height" ? 2 : 0}
-													max={
-														field === "x" || field === "width"
-															? displayWidth
-															: displayHeight
-													}
-													value={cropBox[field]}
-													disabled={busy}
-													onChange={(e) => {
-														const val = Math.max(
-															field === "width" || field === "height" ? 2 : 0,
-															Math.round(Number(e.target.value) || 0),
-														);
-														setCropBox((prev) =>
-															prev ? { ...prev, [field]: val } : prev,
-														);
-														invalidateResult();
-													}}
-													className="w-20 rounded-lg border border-(--border-color) bg-(--bg-canvas) px-2 py-1.5 text-sm text-(--text-primary)"
-												/>
-											</label>
-										))}
+										{(["x", "y", "width", "height"] as const).map((field) => {
+											const fieldId = `${cropFieldIdPrefix}-${field}`;
+											return (
+												<label
+													key={field}
+													htmlFor={fieldId}
+													className="grid gap-1 text-xs capitalize text-(--text-secondary)"
+												>
+													Crop {field} (px)
+													<input
+														id={fieldId}
+														type="number"
+														min={
+															field === "width" || field === "height" ? 2 : 0
+														}
+														max={
+															field === "x" || field === "width"
+																? displayWidth
+																: displayHeight
+														}
+														value={cropBox[field]}
+														disabled={busy}
+														onChange={(e) => {
+															const val = Math.max(
+																field === "width" || field === "height" ? 2 : 0,
+																Math.round(Number(e.target.value) || 0),
+															);
+															setCropBox((prev) =>
+																prev ? { ...prev, [field]: val } : prev,
+															);
+															invalidateResult();
+														}}
+														className="w-20 rounded-lg border border-(--border-color) bg-(--bg-canvas) px-2 py-1.5 text-sm text-(--text-primary)"
+													/>
+												</label>
+											);
+										})}
 									</div>
 								)}
 							</div>
@@ -1338,28 +1347,33 @@ function IconEditor({
 								onSubmit={applyCoordinates}
 								className="mt-3 flex flex-wrap items-end gap-2"
 							>
-								{coordinateKeys.map((key) => (
-									<label
-										key={key}
-										className="grid gap-1 text-xs capitalize text-(--text-secondary)"
-									>
-										{key} (px)
-										<input
-											name={key}
-											type="number"
-											defaultValue={defaultBox[key]}
-											min={key === "width" || key === "height" ? 1 : 0}
-											max={
-												key === "x" || key === "width"
-													? displayWidth
-													: displayHeight
-											}
-											required
-											disabled={!canEdit}
-											className="w-20 rounded-lg border border-(--border-color) bg-(--bg-canvas) px-2 py-1.5 text-sm text-(--text-primary)"
-										/>
-									</label>
-								))}
+								{coordinateKeys.map((key) => {
+									const fieldId = `${coordFieldIdPrefix}-${key}`;
+									return (
+										<label
+											key={key}
+											htmlFor={fieldId}
+											className="grid gap-1 text-xs capitalize text-(--text-secondary)"
+										>
+											{key} (px)
+											<input
+												id={fieldId}
+												name={key}
+												type="number"
+												defaultValue={defaultBox[key]}
+												min={key === "width" || key === "height" ? 1 : 0}
+												max={
+													key === "x" || key === "width"
+														? displayWidth
+														: displayHeight
+												}
+												required
+												disabled={!canEdit}
+												className="w-20 rounded-lg border border-(--border-color) bg-(--bg-canvas) px-2 py-1.5 text-sm text-(--text-primary)"
+											/>
+										</label>
+									);
+								})}
 								<button
 									type="submit"
 									disabled={!canEdit}

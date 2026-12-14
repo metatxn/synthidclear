@@ -160,10 +160,6 @@
 	scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
-* {
-	box-sizing: border-box;
-}
-
 html,
 body,
 #app {
@@ -183,6 +179,317 @@ body {
 
 .tabular {
 	font-variant-numeric: tabular-nums;
+}
+
+/* Frosted surfaces retain solid backgrounds when backdrop blur is unavailable. */
+.glass-header {
+	background-color: var(--bg-canvas);
+	box-shadow: 0 4px 24px rgb(0 0 0 / 0.03);
+}
+
+.cleaner-hero {
+	background-image:
+		radial-gradient(
+			ellipse 420px 260px at calc(50% + 220px) 65%,
+			color-mix(in srgb, var(--brand-color) 10%, transparent),
+			transparent 75%
+		),
+		radial-gradient(
+			ellipse 460px 280px at calc(50% - 200px) 85%,
+			color-mix(in srgb, var(--warning-color) 7%, transparent),
+			transparent 75%
+		);
+}
+
+.glass-chooser {
+	background-color: var(--bg-card);
+	border-color: color-mix(in srgb, var(--text-primary) 12%, var(--border-color));
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.2),
+		0 24px 64px -32px rgb(0 0 0 / 0.24),
+		0 4px 12px -4px rgb(0 0 0 / 0.05);
+}
+
+.glass-chooser-inner:not([data-dragging="true"]) {
+	background-color: color-mix(in srgb, var(--bg-canvas) 24%, transparent);
+}
+
+.chooser-icon,
+.header-control,
+.polished-button {
+	background-image: linear-gradient(rgb(255 255 255 / 0.05), transparent);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.12),
+		0 2px 4px rgb(0 0 0 / 0.03);
+}
+
+.polished-button-primary {
+	background-image: linear-gradient(rgb(255 255 255 / 0.1), transparent);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.22),
+		0 4px 12px -4px color-mix(in srgb, var(--brand-color) 45%, transparent);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+	.glass-header {
+		background-color: color-mix(in srgb, var(--bg-canvas) 82%, transparent);
+		-webkit-backdrop-filter: blur(18px) saturate(125%);
+		backdrop-filter: blur(18px) saturate(125%);
+	}
+
+	.glass-chooser {
+		background-color: color-mix(in srgb, var(--bg-card) 68%, transparent);
+		-webkit-backdrop-filter: blur(16px) saturate(115%);
+		backdrop-filter: blur(16px) saturate(115%);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.header-control,
+	.polished-button,
+	.glass-chooser-inner {
+		transition:
+			background-color 180ms ease,
+			border-color 180ms ease,
+			box-shadow 180ms ease,
+			transform 180ms ease;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.polished-button:not(:disabled):hover {
+			transform: translateY(-1px);
+		}
+	}
+
+	.polished-button:not(:disabled):active {
+		transform: translateY(1px);
+	}
+}
+
+@media (forced-colors: active) {
+	.cleaner-hero,
+	.glass-header,
+	.glass-chooser,
+	.glass-chooser-inner,
+	.chooser-icon,
+	.header-control,
+	.polished-button {
+		background: Canvas;
+		box-shadow: none;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+
+	.polished-button {
+		border: 1px solid ButtonText;
+		background: ButtonFace;
+		color: ButtonText;
+	}
+
+	.site-nav-menu a[aria-current="page"] {
+		border: 1px solid Highlight;
+	}
+
+	.inspector-tab[aria-selected="true"]::after {
+		border-block-end-color: Highlight;
+	}
+}
+
+/* Single-tree responsive navbar with native Popover API + CSS Anchor Positioning */
+.site-menu-trigger {
+	anchor-name: --site-menu-trigger;
+}
+
+@media (max-width: 767.98px) {
+	.site-nav-menu {
+		position: fixed;
+		inset: auto;
+		inset-block-start: 4.25rem;
+		inset-block-start: anchor(--site-menu-trigger bottom);
+		inset-inline-end: 1rem;
+		margin: 0;
+		margin-block-start: 0.5rem;
+		inline-size: min(82dvw, 18rem);
+		max-inline-size: calc(100dvw - 2rem);
+		max-block-size: calc(100dvh - 5.5rem);
+		overflow-y: auto;
+		padding: 0.5rem;
+		border: 1px solid var(--border-color);
+		border-radius: 0.875rem;
+		background-color: var(--bg-card);
+		color: var(--text-primary);
+		box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.28);
+		z-index: 50;
+	}
+
+	.site-nav-menu:not(:popover-open):not([data-fallback-open="true"]) {
+		display: none;
+	}
+
+	.site-nav-menu:is(:popover-open, [data-fallback-open="true"]) {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.site-nav-menu::backdrop {
+		background: rgb(0 0 0 / 0.28);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.site-nav-menu {
+			opacity: 0;
+			translate: 0 -0.35rem;
+			transition-property: opacity, translate, display, overlay;
+			transition-duration: 160ms;
+			transition-timing-function: ease;
+			transition-behavior: allow-discrete;
+		}
+
+		.site-nav-menu:is(:popover-open, [data-fallback-open="true"]) {
+			opacity: 1;
+			translate: 0 0;
+
+			@starting-style {
+				opacity: 0;
+				translate: 0 -0.35rem;
+			}
+		}
+	}
+}
+
+@media (min-width: 768px) {
+	.site-nav-menu {
+		position: static;
+		inset: auto;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: 0.125rem;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		box-shadow: none;
+		inline-size: auto;
+		max-inline-size: none;
+		max-block-size: none;
+		overflow: visible;
+	}
+}
+
+@media (min-width: 1024px) {
+	.site-nav-menu {
+		gap: 0.25rem;
+	}
+}
+
+/* Forced-colors-safe selected tab indicator */
+.inspector-tab[aria-selected="true"]::after {
+	content: "";
+	position: absolute;
+	inset-inline: 0.5rem;
+	inset-block-end: 0;
+	border-block-end: 2px solid var(--brand-color);
+	border-radius: 999px;
+}
+
+/* Container-aware responsive data tables with keyboard scroll + sticky headers */
+.responsive-table-wrap {
+	overflow-x: auto;
+	max-inline-size: 100%;
+	container-type: inline-size;
+}
+
+.responsive-table {
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+@container (width >= 600px) {
+	.responsive-table-wide {
+		min-inline-size: 820px;
+	}
+
+	.responsive-table-medium {
+		min-inline-size: 680px;
+	}
+
+	.responsive-table thead {
+		position: sticky;
+		inset-block-start: 0;
+		z-index: 2;
+	}
+
+	.responsive-table thead th {
+		border-block-end: 1px solid var(--border-color);
+	}
+
+	.responsive-table tbody th {
+		position: sticky;
+		inset-inline-start: 0;
+		z-index: 1;
+		background-color: var(--bg-card);
+	}
+
+	.responsive-table tbody tr:not(:last-child) > :is(th, td) {
+		border-block-end: 1px solid var(--border-color);
+	}
+}
+
+@container (width < 600px) {
+	.responsive-table,
+	.responsive-table thead,
+	.responsive-table tbody,
+	.responsive-table tr,
+	.responsive-table th,
+	.responsive-table td {
+		display: block;
+	}
+
+	.responsive-table thead {
+		display: none;
+	}
+
+	.responsive-table tbody {
+		display: grid;
+		gap: 0.75rem;
+		padding: 0.5rem;
+	}
+
+	.responsive-table tbody tr {
+		border: 1px solid var(--border-color);
+		border-radius: 0.75rem;
+		background-color: var(--bg-card);
+		overflow: clip;
+	}
+
+	.responsive-table tbody th {
+		padding: 0.75rem 1rem;
+		background-color: var(--bg-surface);
+		border-block-end: 1px solid var(--border-color);
+	}
+
+	.responsive-table tbody td {
+		padding: 0.625rem 1rem;
+		border-block-end: 1px solid
+			color-mix(in srgb, var(--border-color) 65%, transparent);
+	}
+
+	.responsive-table tbody td:last-child {
+		border-block-end: 0;
+	}
+
+	.responsive-table tbody td[data-label]::before {
+		content: attr(data-label);
+		display: block;
+		margin-block-end: 0.25rem;
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+	}
 }
 
 /* Improved typographic wrapping (targeted to headings & body paragraphs only) */
@@ -335,7 +642,14 @@ input[type="file"].visually-hidden:focus-visible + label {
 	background: var(--bg-card);
 	padding: 0.75rem;
 	cursor: pointer;
-	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.choice-card {
+		transition:
+			border-color 0.15s ease,
+			background-color 0.15s ease;
+	}
 }
 
 .choice-card:hover {
@@ -557,8 +871,13 @@ input[type="file"].visually-hidden:focus-visible + label {
 	font-size: 0.75rem;
 	font-weight: 600;
 	color: #86efac;
-	transition: opacity 0.15s ease;
 	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.copy-tip {
+		transition: opacity 0.15s ease;
+	}
 }
 
 .copy-btn[data-copied] + .copy-tip {
@@ -630,7 +949,9 @@ input[type="file"].visually-hidden:focus-visible + label {
 	}
 
 	.faq-accordion details::details-content {
-		transition: block-size 0.25s ease, content-visibility 0.25s ease;
+		transition-property: block-size, content-visibility;
+		transition-duration: 0.25s;
+		transition-timing-function: ease;
 		transition-behavior: allow-discrete;
 	}
 }

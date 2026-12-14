@@ -27,19 +27,22 @@ export function CopyCodeBlock({ label, code, ariaLabel }: CopyCodeBlockProps) {
 						aria-label={ariaLabel}
 						{...invokerProps}
 					>
-						<span className="icon-copy inline-flex items-center gap-1.5">
+						<span className="icon-copy inline-flex items-center">
 							<Copy className="h-3 w-3" aria-hidden="true" />
-							<span>Copy</span>
 						</span>
-						<span className="icon-check inline-flex items-center gap-1.5">
+						<span className="icon-check inline-flex items-center">
 							<Check className="h-3 w-3" aria-hidden="true" />
-							<span>Copied</span>
 						</span>
+						<span>Copy</span>
 					</button>
 					<output className="copy-tip" />
 				</span>
 			</div>
-			<pre className="m-0 overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#f3f1ea] sm:text-sm">
+			<pre
+				// biome-ignore lint/a11y/noNoninteractiveTabindex: Horizontally scrollable code block needs keyboard focus to scroll
+				tabIndex={0}
+				className="m-0 overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#f3f1ea] sm:text-sm"
+			>
 				<code id={codeId}>{code}</code>
 			</pre>
 		</div>

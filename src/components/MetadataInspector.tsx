@@ -194,7 +194,7 @@ export function RawMetadataPanel({
 							setSelectedCategory("all");
 						}}
 						onKeyDown={handleTabKeyDown}
-						className={`touch-target cursor-pointer rounded-lg px-3 py-1 text-xs font-semibold ${
+						className={`inspector-tab touch-target relative cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold ${
 							activeTab === "original"
 								? "bg-(--bg-card) text-(--text-primary) shadow-xs"
 								: "text-(--text-secondary) hover:text-(--text-primary)"
@@ -216,7 +216,7 @@ export function RawMetadataPanel({
 							setSelectedCategory("all");
 						}}
 						onKeyDown={handleTabKeyDown}
-						className={`touch-target cursor-pointer rounded-lg px-3 py-1 text-xs font-semibold ${
+						className={`inspector-tab touch-target relative cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold ${
 							activeTab === "verified"
 								? "bg-(--bg-card) text-(--text-primary) shadow-xs"
 								: "text-(--text-secondary) hover:text-(--text-primary)"
@@ -287,6 +287,8 @@ export function RawMetadataPanel({
 			<div
 				id={activeTab === "original" ? origPanelId : verifPanelId}
 				role="tabpanel"
+				// biome-ignore lint/a11y/noNoninteractiveTabindex: Scrollable tabpanel with no focusable descendants needs keyboard access
+				tabIndex={0}
 				aria-labelledby={activeTab === "original" ? origTabId : verifTabId}
 				className="custom-scroll max-h-80 overflow-y-auto rounded-xl border border-(--border-color) bg-(--bg-canvas)/50"
 			>

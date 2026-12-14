@@ -48,9 +48,14 @@ export function HowItWorksPanel() {
 					Technical Reference: Chunks Stripped vs. Preserved
 				</h2>
 
-				<div className="overflow-x-auto">
-					<table className="w-full border-collapse text-left text-sm">
-						<caption className="visually-hidden">
+				<section
+					// biome-ignore lint/a11y/noNoninteractiveTabindex: Scrollable table region requires keyboard focus to scroll horizontally
+					tabIndex={0}
+					aria-labelledby="chunks-table-caption"
+					className="responsive-table-wrap"
+				>
+					<table className="responsive-table w-full text-left text-sm">
+						<caption id="chunks-table-caption" className="visually-hidden">
 							Binary segments, container atoms, and metadata tags stripped
 							versus preserved across image, video, audio, and PDF formats
 						</caption>
@@ -75,7 +80,10 @@ export function HowItWorksPanel() {
 								>
 									JPEG
 								</th>
-								<td className="px-4 py-3.5">
+								<td
+									data-label="Segments / Chunks Stripped"
+									className="px-4 py-3.5"
+								>
 									<code className="font-mono text-xs">APP1</code> (EXIF, XMP),{" "}
 									<code className="font-mono text-xs">APP3</code>–
 									<code className="font-mono text-xs">APP13</code> (incl.{" "}
@@ -85,7 +93,10 @@ export function HowItWorksPanel() {
 									trailing bytes after{" "}
 									<code className="font-mono text-xs">EOI</code>
 								</td>
-								<td className="py-3.5 pl-4">
+								<td
+									data-label="Segments / Chunks Preserved"
+									className="py-3.5 pl-4"
+								>
 									<code className="font-mono text-xs">SOI</code>,{" "}
 									<code className="font-mono text-xs">APP0</code> (JFIF),{" "}
 									<code className="font-mono text-xs">APP14</code> (Adobe
@@ -108,7 +119,10 @@ export function HowItWorksPanel() {
 								>
 									PNG
 								</th>
-								<td className="px-4 py-3.5">
+								<td
+									data-label="Segments / Chunks Stripped"
+									className="px-4 py-3.5"
+								>
 									<code className="font-mono text-xs">tEXt</code>,{" "}
 									<code className="font-mono text-xs">iTXt</code>,{" "}
 									<code className="font-mono text-xs">zTXt</code> (AI prompts
@@ -118,7 +132,10 @@ export function HowItWorksPanel() {
 									<code className="font-mono text-xs">tIME</code>, trailing
 									bytes after <code className="font-mono text-xs">IEND</code>
 								</td>
-								<td className="py-3.5 pl-4">
+								<td
+									data-label="Segments / Chunks Preserved"
+									className="py-3.5 pl-4"
+								>
 									<code className="font-mono text-xs">IHDR</code>,{" "}
 									<code className="font-mono text-xs">PLTE</code>,{" "}
 									<code className="font-mono text-xs">IDAT</code>,{" "}
@@ -142,7 +159,10 @@ export function HowItWorksPanel() {
 								>
 									WebP (RIFF)
 								</th>
-								<td className="px-4 py-3.5">
+								<td
+									data-label="Segments / Chunks Stripped"
+									className="px-4 py-3.5"
+								>
 									<code className="font-mono text-xs">EXIF</code>,{" "}
 									<code className="font-mono text-xs">XMP </code>,{" "}
 									<code className="font-mono text-xs">C2PA</code>,{" "}
@@ -153,7 +173,10 @@ export function HowItWorksPanel() {
 									<code className="font-mono text-xs">VP8X</code> and recomputes
 									RIFF size
 								</td>
-								<td className="py-3.5 pl-4">
+								<td
+									data-label="Segments / Chunks Preserved"
+									className="py-3.5 pl-4"
+								>
 									<code className="font-mono text-xs">VP8 </code>,{" "}
 									<code className="font-mono text-xs">VP8L</code>,{" "}
 									<code className="font-mono text-xs">ALPH</code>,{" "}
@@ -173,7 +196,10 @@ export function HowItWorksPanel() {
 								>
 									HEIC / AVIF (ISOBMFF)
 								</th>
-								<td className="px-4 py-3.5">
+								<td
+									data-label="Segments / Chunks Stripped"
+									className="px-4 py-3.5"
+								>
 									<code className="font-mono text-xs">Exif</code> items,{" "}
 									<code className="font-mono text-xs">mime</code> XMP items,{" "}
 									<code className="font-mono text-xs">c2pa</code> /{" "}
@@ -182,7 +208,10 @@ export function HowItWorksPanel() {
 									zero-wiped <code className="font-mono text-xs">mdat</code>{" "}
 									extents, and trailing bytes
 								</td>
-								<td className="py-3.5 pl-4">
+								<td
+									data-label="Segments / Chunks Preserved"
+									className="py-3.5 pl-4"
+								>
 									<code className="font-mono text-xs">ftyp</code>,{" "}
 									<code className="font-mono text-xs">hdlr</code>,{" "}
 									<code className="font-mono text-xs">pitm</code>, image{" "}
@@ -202,7 +231,10 @@ export function HowItWorksPanel() {
 								>
 									MP4 / MOV
 								</th>
-								<td className="px-4 py-3.5">
+								<td
+									data-label="Segments / Chunks Stripped"
+									className="px-4 py-3.5"
+								>
 									<code className="font-mono text-xs">udta</code>,{" "}
 									<code className="font-mono text-xs">meta</code> /{" "}
 									<code className="font-mono text-xs">ilst</code> /{" "}
@@ -215,7 +247,10 @@ export function HowItWorksPanel() {
 									<code className="font-mono text-xs">mdhd</code> timestamps,
 									and trailing bytes
 								</td>
-								<td className="py-3.5 pl-4">
+								<td
+									data-label="Segments / Chunks Preserved"
+									className="py-3.5 pl-4"
+								>
 									Zero-copy <code className="font-mono text-xs">mdat</code>{" "}
 									video/audio streams (via{" "}
 									<code className="font-mono text-xs">File.slice()</code> with
@@ -231,13 +266,19 @@ export function HowItWorksPanel() {
 								>
 									MKV / WebM
 								</th>
-								<td className="px-4 py-3.5">
+								<td
+									data-label="Segments / Chunks Stripped"
+									className="px-4 py-3.5"
+								>
 									Matroska <code className="font-mono text-xs">SimpleTag</code>{" "}
 									movie tags,{" "}
 									<code className="font-mono text-xs">AttachedFile</code>{" "}
 									attachments, cover artwork, and container creation dates
 								</td>
-								<td className="py-3.5 pl-4">
+								<td
+									data-label="Segments / Chunks Preserved"
+									className="py-3.5 pl-4"
+								>
 									Encoded video and audio packets remuxed losslessly in-browser
 									via Mediabunny (0% re-encoding)
 								</td>
@@ -249,7 +290,10 @@ export function HowItWorksPanel() {
 								>
 									MP3 / WAV / FLAC / OGG / M4A / AAC
 								</th>
-								<td className="px-4 py-3.5">
+								<td
+									data-label="Segments / Chunks Stripped"
+									className="px-4 py-3.5"
+								>
 									<code className="font-mono text-xs">ID3v1</code>/
 									<code className="font-mono text-xs">ID3v2</code> &amp;{" "}
 									<code className="font-mono text-xs">TXXX</code> frames,{" "}
@@ -257,7 +301,10 @@ export function HowItWorksPanel() {
 									Vorbis comments, lyrics, creation dates, and embedded cover
 									art
 								</td>
-								<td className="py-3.5 pl-4">
+								<td
+									data-label="Segments / Chunks Preserved"
+									className="py-3.5 pl-4"
+								>
 									Bit-exact encoded audio packets (PCM, MP3, FLAC, Opus, Vorbis,
 									AAC) copied losslessly into a clean container
 								</td>
@@ -269,20 +316,26 @@ export function HowItWorksPanel() {
 								>
 									PDF
 								</th>
-								<td className="px-4 py-3.5">
+								<td
+									data-label="Segments / Chunks Stripped"
+									className="px-4 py-3.5"
+								>
 									Document <code className="font-mono text-xs">Info</code>{" "}
 									dictionary (Author, Creator, Producer, dates), XMP metadata
 									streams, and application{" "}
 									<code className="font-mono text-xs">PieceInfo</code> blocks
 								</td>
-								<td className="py-3.5 pl-4">
+								<td
+									data-label="Segments / Chunks Preserved"
+									className="py-3.5 pl-4"
+								>
 									Original page vector graphics, fonts, text layout, and
 									embedded page content streams untouched
 								</td>
 							</tr>
 						</tbody>
 					</table>
-				</div>
+				</section>
 
 				<div className="mt-4 border-t border-(--border-color) pt-4 text-xs text-(--text-secondary)">
 					Looking for moving-watermark keyframing, 4K direct-to-disk streaming,

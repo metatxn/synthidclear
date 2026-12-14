@@ -502,8 +502,17 @@ function AiMetadataMatrixPage() {
 					</fieldset>
 				</div>
 
-				<div className="overflow-x-auto rounded-2xl border border-(--border-color) bg-(--bg-card)">
-					<table className="w-full min-w-[820px] border-collapse text-left text-sm">
+				<section
+					// biome-ignore lint/a11y/noNoninteractiveTabindex: Scrollable table region requires keyboard focus to scroll horizontally
+					tabIndex={0}
+					aria-labelledby="matrix-table-caption"
+					className="responsive-table-wrap rounded-2xl border border-(--border-color) bg-(--bg-card)"
+				>
+					<table className="responsive-table responsive-table-wide w-full text-left text-sm">
+						<caption id="matrix-table-caption" className="visually-hidden">
+							2026 AI Metadata Matrix comparing C2PA, IPTC tags, saved prompts,
+							watermarks, and removable signals across 12 generators
+						</caption>
 						<thead>
 							<tr className="border-b border-(--border-color) bg-(--bg-surface) text-xs font-semibold tracking-wide text-(--text-secondary) uppercase">
 								<th scope="col" className="px-4 py-3">
@@ -549,25 +558,28 @@ function AiMetadataMatrixPage() {
 											</Link>
 										</div>
 									</th>
-									<td className="px-4 py-3.5">
+									<td data-label="C2PA" className="px-4 py-3.5">
 										<SignalBadge
 											level={row.c2pa.level}
 											detail={row.c2pa.detail}
 										/>
 									</td>
-									<td className="px-4 py-3.5">
+									<td data-label="IPTC / XMP Tag" className="px-4 py-3.5">
 										<SignalBadge
 											level={row.iptc.level}
 											detail={row.iptc.detail}
 										/>
 									</td>
-									<td className="px-4 py-3.5">
+									<td data-label="Saved Prompts" className="px-4 py-3.5">
 										<SignalBadge
 											level={row.prompts.level}
 											detail={row.prompts.detail}
 										/>
 									</td>
-									<td className="px-4 py-3.5 text-xs leading-snug text-(--text-secondary)">
+									<td
+										data-label="Pixel / Visible Watermark"
+										className="px-4 py-3.5 text-xs leading-snug text-(--text-secondary)"
+									>
 										{row.watermark.hasSynthId && (
 											<span className="mb-1 inline-block rounded-md border border-(--warning-color)/30 bg-(--warning-color)/10 px-1.5 py-0.5 text-[11px] font-semibold text-(--warning-color)">
 												SynthID
@@ -575,14 +587,17 @@ function AiMetadataMatrixPage() {
 										)}
 										<span className="block">{row.watermark.detail}</span>
 									</td>
-									<td className="px-4 py-3.5 text-xs leading-snug text-(--text-primary)">
+									<td
+										data-label="What Cleaning Removes"
+										className="px-4 py-3.5 text-xs leading-snug text-(--text-primary)"
+									>
 										{row.removable}
 									</td>
 								</tr>
 							))}
 						</tbody>
 					</table>
-				</div>
+				</section>
 			</section>
 
 			{/* How Social Platforms Use These Signals */}

@@ -174,8 +174,17 @@ function CanYouRemoveSynthIdPage() {
 					</p>
 				</div>
 
-				<div className="overflow-x-auto rounded-2xl border border-(--border-color) bg-(--bg-card)">
-					<table className="w-full min-w-[680px] border-collapse text-left text-sm">
+				<section
+					// biome-ignore lint/a11y/noNoninteractiveTabindex: Scrollable table region requires keyboard focus to scroll horizontally
+					tabIndex={0}
+					aria-labelledby="layers-table-caption"
+					className="responsive-table-wrap rounded-2xl border border-(--border-color) bg-(--bg-card)"
+				>
+					<table className="responsive-table responsive-table-medium w-full text-left text-sm">
+						<caption id="layers-table-caption" className="visually-hidden">
+							Comparison of SynthID, C2PA, IPTC tags, and visible corner logos
+							showing where each lives and what metadata cleaning removes
+						</caption>
 						<thead>
 							<tr className="border-b border-(--border-color) bg-(--bg-surface) text-xs font-semibold tracking-wide text-(--text-secondary) uppercase">
 								<th scope="col" className="px-4 py-3">
@@ -204,23 +213,35 @@ function CanYouRemoveSynthIdPage() {
 									>
 										{row.layer}
 									</th>
-									<td className="px-4 py-3.5 text-xs leading-relaxed text-(--text-secondary)">
+									<td
+										data-label="Where it lives"
+										className="px-4 py-3.5 text-xs leading-relaxed text-(--text-secondary)"
+									>
 										{row.where}
 									</td>
-									<td className="px-4 py-3.5 text-xs leading-relaxed text-(--text-secondary)">
+									<td
+										data-label="Used by"
+										className="px-4 py-3.5 text-xs leading-relaxed text-(--text-secondary)"
+									>
 										{row.usedBy}
 									</td>
-									<td className="px-4 py-3.5 text-xs leading-relaxed font-medium text-(--text-primary)">
+									<td
+										data-label="After metadata cleaning"
+										className="px-4 py-3.5 text-xs leading-relaxed font-medium text-(--text-primary)"
+									>
 										{row.metadataCleaner}
 									</td>
-									<td className="px-4 py-3.5 text-xs leading-relaxed text-(--text-secondary)">
+									<td
+										data-label="Best tool"
+										className="px-4 py-3.5 text-xs leading-relaxed text-(--text-secondary)"
+									>
 										{row.whatToUse}
 									</td>
 								</tr>
 							))}
 						</tbody>
 					</table>
-				</div>
+				</section>
 			</section>
 
 			{/* 3-Card Deep Dive */}

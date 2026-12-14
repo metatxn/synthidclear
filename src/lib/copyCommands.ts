@@ -8,6 +8,10 @@ let lastMessage = "";
 const timers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
 
 function legacyCopy(text: string): boolean {
+	const previousFocus =
+		document.activeElement instanceof HTMLElement
+			? document.activeElement
+			: null;
 	const field = Object.assign(document.createElement("textarea"), {
 		value: text,
 	});
@@ -22,6 +26,7 @@ function legacyCopy(text: string): boolean {
 		return false;
 	} finally {
 		field.remove();
+		previousFocus?.focus({ preventScroll: true });
 	}
 }
 
@@ -116,6 +121,7 @@ export function initCopyCommandListener(): void {
 		);
 	} else {
 		document.addEventListener("click", (event) => {
+			if (event.defaultPrevented) return;
 			const targetEl = event.target;
 			if (!(targetEl instanceof Element)) return;
 			const button = targetEl.closest<HTMLElement>('button[command^="--copy"]');

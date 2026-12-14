@@ -47,7 +47,9 @@ export function LandingHero({ cleaner }: LandingHeroProps) {
 		<section
 			id="cleaner"
 			aria-labelledby="hero-heading"
-			className="bg-(--bg-canvas)"
+			className={
+				hasFiles ? "bg-(--bg-canvas)" : "cleaner-hero bg-(--bg-canvas)"
+			}
 		>
 			<div
 				className={`mx-auto px-4 text-center sm:px-6 ${
@@ -101,16 +103,17 @@ export function LandingHero({ cleaner }: LandingHeroProps) {
 						onDragOver={handleDragOver}
 						onDragLeave={handleDragLeave}
 						onDrop={handleDrop}
-						className="mt-8 rounded-2xl border border-(--border-color) bg-(--bg-card) p-3 shadow-sm"
+						className="glass-chooser mt-8 rounded-2xl border border-(--border-color) p-3"
 					>
 						<div
-							className={`flex flex-col items-center justify-center gap-4 rounded-xl border-2 border-dashed px-6 py-10 transition-colors sm:py-12 ${
+							data-dragging={isDragging}
+							className={`glass-chooser-inner flex flex-col items-center justify-center gap-4 rounded-xl border-2 border-dashed px-6 py-10 sm:py-12 ${
 								isDragging
 									? "border-(--brand-color) bg-(--brand-color)/10"
-									: "border-(--border-color) bg-(--bg-canvas)/60 hover:border-(--text-muted)"
+									: "border-(--border-color) hover:border-(--text-muted)"
 							}`}
 						>
-							<div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-(--border-color) bg-(--bg-surface) text-(--text-primary)">
+							<div className="chooser-icon inline-flex h-12 w-12 items-center justify-center rounded-xl border border-(--border-color) bg-(--bg-surface) text-(--text-primary)">
 								<Upload className="h-5 w-5" aria-hidden="true" />
 							</div>
 
@@ -136,7 +139,7 @@ export function LandingHero({ cleaner }: LandingHeroProps) {
 									/>
 									<label
 										htmlFor={inputId}
-										className="touch-target inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-(--brand-color) px-6 py-2.5 text-sm font-semibold text-(--brand-text) hover:bg-(--brand-hover)"
+										className="polished-button polished-button-primary touch-target inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-(--brand-color) px-6 py-2.5 text-sm font-semibold text-(--brand-text) hover:bg-(--brand-hover)"
 									>
 										<FileImage className="h-4 w-4" aria-hidden="true" />
 										Choose Files
@@ -147,7 +150,7 @@ export function LandingHero({ cleaner }: LandingHeroProps) {
 									type="button"
 									onClick={cleaner.handleLoadSample}
 									disabled={cleaner.isLoadingSample}
-									className="touch-target inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-(--border-color) bg-(--bg-card) px-5 py-2.5 text-sm font-semibold text-(--text-primary) hover:border-(--text-primary) disabled:cursor-not-allowed disabled:opacity-50"
+									className="polished-button touch-target inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-(--border-color) bg-(--bg-card) px-5 py-2.5 text-sm font-semibold text-(--text-primary) hover:border-(--text-primary) disabled:cursor-not-allowed disabled:opacity-50"
 								>
 									<Sparkles
 										className="h-4 w-4 text-(--brand-color)"
